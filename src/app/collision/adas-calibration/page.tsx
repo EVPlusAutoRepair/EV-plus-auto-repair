@@ -52,13 +52,13 @@ export default function ADASCalibration() {
           <div style={{ marginTop: 56 }}>
             <div className="kicker">How we fix it</div>
             <h2>Calibrated to factory spec—and verified.</h2>
-            <p className="lede">We calibrate your Tesla&rsquo;s cameras and driver-assistance systems to factory specification after collision repair, windshield replacement, or sensor-area bodywork—and we verify the systems actually function before the car leaves. (We&rsquo;ve documented the process on video—calibration isn&rsquo;t a checkbox, it&rsquo;s a procedure.)</p>
+            <p className="lede">Your Tesla&rsquo;s cameras and driver-assistance systems are calibrated to factory specification after collision repair, windshield replacement, or sensor-area bodywork—and we verify the systems actually function before the car leaves. (We&rsquo;ve documented the process on video—calibration isn&rsquo;t a checkbox, it&rsquo;s a procedure.)</p>
           </div>
 
           <div style={{ marginTop: 56 }}>
             <div className="kicker">The Tesla-specific part</div>
             <h2>On a Tesla, calibration is core to how the car drives.</h2>
-            <p className="lede">Camera aiming and system verification all have to be right, or the car tells you about it every drive. We calibrate cameras in-house after bodywork, so nothing falls between two shops—ask us about radar and sensor calibration for your specific repair.</p>
+            <p className="lede">Camera aiming and system verification all have to be right, or the car tells you about it every drive. Camera calibration is outsourced to a specialist after bodywork—we arrange it as part of the repair and verify the systems before the car leaves. Ask us about radar and sensor calibration for your specific repair.</p>
             <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
           </div>
 

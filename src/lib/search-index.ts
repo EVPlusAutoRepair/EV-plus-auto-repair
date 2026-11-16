@@ -94,6 +94,7 @@ const BLOG: SearchEntry[] = [
   { title: "Tesla Collision Repair: What Actually Happens After an Accident", url: "/blog/tesla-collision-repair-what-to-expect", blurb: "From estimate to insurance to paint and calibration — the real process.", keywords: "blog collision accident insurance process" },
   { title: "Why Tire Rotation Matters More on Your Tesla", url: "/blog/tesla-tire-rotation-why-evs-need-it", blurb: "EVs wear tires faster and unevenly. Tesla recommends rotation every 6,250 miles.", keywords: "blog tire rotation uneven wear" },
   { title: "Tesla Radiator & Condenser Cleaning", url: "/blog/tesla-radiator-condenser-cleaning", blurb: "Weak AC? Valley dust clogs the radiator and condenser. $150 cleaning.", keywords: "blog radiator condenser cleaning ac cooling" },
+  { title: "Tesla ADAS Camera Calibration Explained", url: "/blog/tesla-adas-camera-calibration", blurb: "Tesla cameras need recalibration after body work or glass replacement. Here's what ADAS calibration involves — and what goes wrong when a shop skips it.", keywords: "blog adas calibration camera autopilot lane keeping emergency braking blind spot windshield glass body work b-pillar" },
 ];
 
 export const SEARCH_INDEX: SearchEntry[] = [...PAGES, ...BLOG];
