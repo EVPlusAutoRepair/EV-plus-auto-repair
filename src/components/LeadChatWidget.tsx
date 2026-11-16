@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { CHAT_AVATAR } from "@/app/img/chat-avatar";
 
 // Scripted lead-capture chat box. NOT an AI chatbot: it asks a fixed set of
-// questions (name, phone, email, issue, year, model) and emails the answers
+// questions (phone, name, email, issue, year, model) and emails the answers
 // to the shop. It NEVER shows pricing — the widget has no price data at all.
+// Phone is asked FIRST so even a one-step partial lead is reachable.
 // If the visitor leaves mid-flow after giving a phone number or email, the
 // partial answers are beamed to the same endpoint so the shop can reach out
 // instead of losing the lead (same pattern as /api/book/partial).
@@ -21,14 +22,24 @@ type Step = {
 };
 
 const STEPS: Step[] = [
-  { key: "firstName", question: "Hi! What's your first name?", placeholder: "First name", validate: (v) => (v ? null : "Mind sharing your first name?") },
+  { key: "phone", question: "Hi! What's the best phone number to reach you at?", placeholder: "(818) 555-0123", validate: (v) => (v.replace(/\D/g, "").length >= 7 ? null : "That doesn't look like a full phone number — mind double-checking?") },
+  { key: "firstName", question: "And your first name?", placeholder: "First name", validate: (v) => (v ? null : "Mind sharing your first name?") },
   { key: "lastName", question: "And your last name?", placeholder: "Last name", validate: (v) => (v ? null : "Mind sharing your last name?") },
-  { key: "phone", question: "What's the best phone number to reach you at?", placeholder: "(818) 555-0123", validate: (v) => (v.replace(/\D/g, "").length >= 7 ? null : "That doesn't look like a full phone number — mind double-checking?") },
   { key: "email", question: "And your email?", placeholder: "you@email.com", validate: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? null : "That email doesn't look quite right — mind double-checking?") },
   { key: "issue", question: "What's going on with your Tesla?", placeholder: "Describe the issue…", validate: (v) => (v ? null : "Tell us a little about what's going on — even a few words helps.") },
   { key: "year", question: "What year is it?", placeholder: "e.g. 2023", validate: (v) => (/^\d{4}$/.test(v) ? null : "Just the 4-digit year works best — e.g. 2023") },
   { key: "model", question: "And which model?", placeholder: "Model 3, Model Y…", validate: (v) => (v ? null : "Pick one below or type it in."), chips: ["Model 3", "Model Y", "Model S", "Model X", "Cybertruck", "Other"] },
 ];
+
+// GA4 measurement for the chat funnel, same pattern as BookFlow's
+// booking_start / lane_pick events: chat_start on open, chat_step per
+// answered question (step param), chat_submit on completion, chat_partial
+// when someone leaves with a phone/email on file — so partial fills are
+// measurable even when the flow is abandoned halfway.
+const track = (event: string, params?: Record<string, string>) => {
+  const w = window as unknown as { gtag?: (command: string, event: string, params?: Record<string, string>) => void };
+  w.gtag?.("event", event, params);
+};
 
 export default function LeadChatWidget() {
   const pathname = usePathname();
@@ -70,6 +81,12 @@ export default function LeadChatWidget() {
   const sendPartialOnce = () => {
     if (doneRef.current || partialSentRef.current) return;
     partialSentRef.current = true;
+    const a = answersRef.current;
+    const phoneDigits = (a.phone || "").replace(/\D/g, "");
+    const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email || "");
+    if (phoneDigits.length >= 7 || hasEmail) {
+      track("chat_partial", { step: STEPS[stepIdx]?.key || "" });
+    }
     sendLead(true);
   };
 
@@ -92,6 +109,7 @@ export default function LeadChatWidget() {
   useEffect(() => {
     if (open && !startedRef.current) {
       startedRef.current = true;
+      track("chat_start");
       setMsgs([{ role: "assistant", content: STEPS[0].question }]);
     }
   }, [open ]);
@@ -117,6 +135,7 @@ export default function LeadChatWidget() {
     setAnswers(next);
     answersRef.current = next;
     setInput("");
+    track("chat_step", { step: step.key });
     if (stepIdx + 1 < STEPS.length) {
       setMsgs((m) => [...m, { role: "user", content: v }, { role: "assistant", content: STEPS[stepIdx + 1].question }]);
       setStepIdx(stepIdx + 1);
@@ -128,6 +147,7 @@ export default function LeadChatWidget() {
         { role: "assistant", content: `Thanks, ${next.firstName} — we've got it. We'll call or text you shortly.` },
       ]);
       setStepIdx(stepIdx + 1);
+      track("chat_submit");
       sendLead(false);
     }
   };
