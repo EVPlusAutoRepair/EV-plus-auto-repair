@@ -294,7 +294,7 @@ export default function LeadChatWidget() {
           </div>
         </div>
       )}
-      <style>{`@media (max-width: 900px){ .chat-fab{ bottom: 84px !important; } .chat-invite{ display: none !important; } } @media (min-width: 901px){ .chat-panel{ left: auto !important; width: 380px; } }`}</style>
+      <style>{`@media (max-width: 900px){ .chat-fab{ bottom: 84px !important; } .chat-invite{ bottom: 94px !important; } } @media (min-width: 901px){ .chat-panel{ left: auto !important; width: 380px; } }`}</style>
     </>
   );
 }
