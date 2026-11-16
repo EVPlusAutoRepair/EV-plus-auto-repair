@@ -138,7 +138,7 @@ const privacyNote = (
 // Draft + partial-booking recovery.
 // - Saves what's typed to localStorage so a returning visitor finds the
 //   form pre-filled instead of feeling like their booking "didn't save".
-// - If the visitor leaves with a phone or email typed but never submits,
+// - If the visitor leaves with a phone number typed but never submits,
 //   beacons the partial details to /api/book/partial so the shop gets an
 //   email and can call them back.
 function useBookingDraft(lane: "service" | "accident") {
@@ -174,8 +174,7 @@ function useBookingDraft(lane: "service" | "accident") {
     const data = new FormData(form);
     data.set("lane", lane);
     const phone = String(data.get("phone") || "").replace(/\D/g, "");
-    const email = String(data.get("email") || "");
-    if (phone.length < 7 && !email.includes("@")) return;
+    if (phone.length < 7) return;
     notifiedRef.current = true;
     try {
       navigator.sendBeacon("/api/book/partial", data);
@@ -233,11 +232,53 @@ function useBookingDraft(lane: "service" | "accident") {
   return { formRef, onInput, markSent };
 }
 
+// GA4 funnel: which step of the two-step form a visitor reaches, so the
+// booking funnel reads views -> lane picked -> started typing -> step 2 ->
+// submitted. Fire-and-forget — never let analytics break a booking.
+function trackBookingStep(lane: "service" | "accident", step: number) {
+  try {
+    const w = window as unknown as {
+      gtag?: (command: string, event: string, params?: Record<string, string>) => void;
+    };
+    w.gtag?.("event", "booking_step", { lane, step: String(step) });
+  } catch {}
+}
+
+// Step-1 gate shared by both forms: only the name + phone inputs are
+// validated (native bubbles, one element at a time — the step-2 fields are
+// still empty at this point, so a whole-form reportValidity would fail on
+// hidden fields). Returns true when it's safe to advance.
+function step1Valid(form: HTMLFormElement): boolean {
+  const nameEl = form.elements.namedItem("name") as HTMLInputElement | null;
+  const phoneEl = form.elements.namedItem("phone") as HTMLInputElement | null;
+  if (nameEl && !nameEl.reportValidity()) return false;
+  if (phoneEl && !phoneEl.reportValidity()) return false;
+  return true;
+}
+
 function ServiceForm({ defaultService }: { defaultService?: string | null }) {
   const draft = useBookingDraft("service");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [sentService, setSentService] = useState<string | null>(null);
+  const [step, setStep] = useState(1);
+  const [svc, setSvc] = useState<string | null>(defaultService ?? null);
+
+  // A restored draft may have already set the service select — pick that up
+  // so the free-inspection note shows without the visitor re-picking.
+  useEffect(() => {
+    const form = draft.formRef.current;
+    const sel = form?.elements.namedItem("service") as HTMLSelectElement | null;
+    if (sel?.value) setSvc(sel.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const goStep2 = () => {
+    const form = draft.formRef.current;
+    if (!form || !step1Valid(form)) return;
+    trackBookingStep("service", 2);
+    setStep(2);
+  };
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -261,37 +302,50 @@ function ServiceForm({ defaultService }: { defaultService?: string | null }) {
       <h3 style={{ fontSize: 24, marginBottom: 6 }}>Book service</h3>
       <p className="form-note" style={{ marginTop: 0 }}>Fill this out — we confirm every request by phone or text.</p>
       {honeypot}
-      <div className="form-row">
-        <div><label>Full name *</label><input name="name" required placeholder="Jane Doe" autoComplete="name" /></div>
-        <div><label>Phone *</label><input name="phone" required type="tel" placeholder="(818) 555-0123" autoComplete="tel" /></div>
-      </div>
-      <label>Email</label><input name="email" type="email" placeholder="jane@email.com" autoComplete="email" required />
-      <div className="form-row">
-        <div><label>Tesla model *</label>
-          <select name="model" required defaultValue="">
-            <option value="">Select…</option>
-            {MODELS.map((m) => (<option key={m}>{m}</option>))}
-          </select>
+      <p className="form-note" style={{ marginTop: 0 }}>Step {step} of 2 — {step === 1 ? "You" : "Your Tesla & service"}</p>
+      <div style={step === 1 ? undefined : { display: "none" }}>
+        <div className="form-row">
+          <div><label>Full name *</label><input name="name" required placeholder="Jane Doe" autoComplete="name" /></div>
+          <div><label>Phone *</label><input name="phone" required type="tel" pattern="[0-9()+. -]{7,}" title="Please enter a full phone number" placeholder="(818) 555-0123" autoComplete="tel" /></div>
         </div>
-        <div><label>Year *</label><input name="year" required inputMode="numeric" placeholder="2022" /></div>
+        <button className="btn" type="button" onClick={goStep2} style={{ marginTop: 24, width: "100%" }}>Continue →</button>
       </div>
-      <label>VIN (optional)</label><input name="vin" placeholder="5YJ…" />
-      <label>What do you need? *</label>
-      <select name="service" required defaultValue={defaultService || ""}>
-        <option value="">Select…</option>
-        {SERVICE_OPTIONS.map(([v, label]) => (<option key={v} value={v}>{label}</option>))}
-      </select>
-      <div className="form-row">
-        <div><label>Preferred date</label><DatePicker name="date" /></div>
-        <div><label>Need a Tesla rental?</label>
-          <select name="rental"><option>Not sure yet</option><option>Yes</option><option>No</option></select>
+      <div style={step === 2 ? undefined : { display: "none" }}>
+        <div className="form-row">
+          <div><label>Tesla model *</label>
+            <select name="model" required defaultValue="">
+              <option value="">Select…</option>
+              {MODELS.map((m) => (<option key={m}>{m}</option>))}
+            </select>
+          </div>
+          <div><label>Year *</label><input name="year" required inputMode="numeric" placeholder="2022" /></div>
         </div>
+        <label>VIN (optional)</label><input name="vin" placeholder="5YJ…" />
+        <label>What do you need? *</label>
+        <select name="service" required defaultValue={defaultService || ""} onChange={(e) => setSvc(e.target.value)}>
+          <option value="">Select…</option>
+          {SERVICE_OPTIONS.map(([v, label]) => (<option key={v} value={v}>{label}</option>))}
+        </select>
+        {svc === "inspection" && (
+          <p className="form-note">This is a FREE one-hour inspection. If your issue isn&rsquo;t something we can diagnose in one hour, we&rsquo;ll call you.</p>
+        )}
+        <div className="form-row">
+          <div><label>Preferred date</label><DatePicker name="date" /></div>
+          <div><label>Need a Tesla rental?</label>
+            <select name="rental"><option>Not sure yet</option><option>Yes</option><option>No</option></select>
+          </div>
+        </div>
+        <label>Details</label><textarea name="details" placeholder="Describe the issue, noises, warning messages…" />
+        <button className="btn" type="button" onClick={() => setStep(1)} style={{ marginTop: 24, width: "100%", background: "none", border: "1px solid var(--line)", color: "var(--txt)" }}>← Back</button>
+        <button className="btn" type="submit" disabled={status === "sending"} style={{ marginTop: 12, width: "100%" }}>
+          {status === "sending" ? "Sending…" : "Send service request"}
+        </button>
+        {status === "error" && <ErrorNote error={error} />}
       </div>
-      <label>Details</label><textarea name="details" placeholder="Describe the issue, noises, warning messages…" />
-      <button className="btn" type="submit" disabled={status === "sending"} style={{ marginTop: 24, width: "100%" }}>
-        {status === "sending" ? "Sending…" : "Send service request"}
-      </button>
-      {status === "error" && <ErrorNote error={error} />}
+      <p className="form-note" style={{ textAlign: "center", marginTop: 16 }}>
+        If you&rsquo;re ready to book service and not an inspection, text us at{" "}
+        <a href="sms:+18182817757" style={{ color: "var(--acc)" }}>(818) 281-7757</a>!
+      </p>
       {privacyNote}
     </form>
   );
@@ -301,6 +355,14 @@ function AccidentForm() {
   const draft = useBookingDraft("accident");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [step, setStep] = useState(1);
+
+  const goStep2 = () => {
+    const form = draft.formRef.current;
+    if (!form || !step1Valid(form)) return;
+    trackBookingStep("accident", 2);
+    setStep(2);
+  };
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -323,36 +385,45 @@ function AccidentForm() {
       <h3 style={{ fontSize: 24, marginBottom: 6 }}>Accident intake</h3>
       <p className="form-note" style={{ marginTop: 0 }}>No self-booking for collision — send this and Tracey calls you back. The more detail, the faster your estimate.</p>
       {honeypot}
-      <div className="form-row">
-        <div><label>Full name *</label><input name="name" required placeholder="Jane Doe" autoComplete="name" /></div>
-        <div><label>Phone *</label><input name="phone" required type="tel" placeholder="(818) 555-0123" autoComplete="tel" /></div>
-      </div>
-      <label>Email</label><input name="email" type="email" placeholder="jane@email.com" autoComplete="email" required />
-      <div className="form-row">
-        <div><label>Tesla model *</label>
-          <select name="model" required defaultValue="">
-            <option value="">Select…</option>
-            {MODELS.map((m) => (<option key={m}>{m}</option>))}
-          </select>
+      <p className="form-note" style={{ marginTop: 0 }}>Step {step} of 2 — {step === 1 ? "You" : "Your Tesla & the accident"}</p>
+      <div style={step === 1 ? undefined : { display: "none" }}>
+        <div className="form-row">
+          <div><label>Full name *</label><input name="name" required placeholder="Jane Doe" autoComplete="name" /></div>
+          <div><label>Phone *</label><input name="phone" required type="tel" pattern="[0-9()+. -]{7,}" title="Please enter a full phone number" placeholder="(818) 555-0123" autoComplete="tel" /></div>
         </div>
-        <div><label>Year *</label><input name="year" required inputMode="numeric" placeholder="2022" /></div>
+        <button className="btn" type="button" onClick={goStep2} style={{ marginTop: 24, width: "100%" }}>Continue →</button>
       </div>
-      <label>VIN *</label><input name="vin" required placeholder="5YJ…" />
-      <div className="form-row">
-        <div><label>Insurance company</label><input name="insurance" placeholder="e.g. GEICO" /></div>
-        <div><label>Claim number</label><input name="claim" placeholder="If you have one" /></div>
+      <div style={step === 2 ? undefined : { display: "none" }}>
+        <h4 style={{ fontSize: 16, margin: "4px 0 10px" }}>Your Tesla</h4>
+        <div className="form-row">
+          <div><label>Tesla model *</label>
+            <select name="model" required defaultValue="">
+              <option value="">Select…</option>
+              {MODELS.map((m) => (<option key={m}>{m}</option>))}
+            </select>
+          </div>
+          <div><label>Year *</label><input name="year" required inputMode="numeric" placeholder="2022" /></div>
+        </div>
+        <label>VIN *</label><input name="vin" required placeholder="5YJ…" />
+        <h4 style={{ fontSize: 16, margin: "20px 0 10px" }}>Insurance</h4>
+        <div className="form-row">
+          <div><label>Insurance company</label><input name="insurance" placeholder="e.g. GEICO" /></div>
+          <div><label>Claim number</label><input name="claim" placeholder="If you have one" /></div>
+        </div>
+        <label>Insurance contact / adjuster</label><input name="adjuster" placeholder="Name + phone, if assigned" />
+        <h4 style={{ fontSize: 16, margin: "20px 0 10px" }}>The damage</h4>
+        <label>Damage description *</label><textarea name="damage" required placeholder="What happened, which panels are damaged, is the car drivable?" />
+        <label>Photos of the damage</label>
+        <input type="file" name="photos" accept="image/*" multiple />
+        <p className="form-note">Up to 6 photos. Tip: four-corner photos (front, rear, both sides) plus close-ups of the damage get you the fastest estimate. Or text photos to <a href="tel:+18182817757" style={{ color: "var(--acc)" }}>(818) 281-7757</a> after sending.</p>
+        <label>Need a Tesla rental while we repair?</label>
+        <select name="rental"><option>Yes</option><option>Not sure yet</option><option>No</option></select>
+        <button className="btn" type="button" onClick={() => setStep(1)} style={{ marginTop: 24, width: "100%", background: "none", border: "1px solid var(--line)", color: "var(--txt)" }}>← Back</button>
+        <button className="btn" type="submit" disabled={status === "sending"} style={{ marginTop: 12, width: "100%" }}>
+          {status === "sending" ? "Sending…" : "Send accident intake"}
+        </button>
+        {status === "error" && <ErrorNote error={error} />}
       </div>
-      <label>Insurance contact / adjuster</label><input name="adjuster" placeholder="Name + phone, if assigned" />
-      <label>Damage description *</label><textarea name="damage" required placeholder="What happened, which panels are damaged, is the car drivable?" />
-      <label>Photos of the damage</label>
-      <input type="file" name="photos" accept="image/*" multiple />
-      <p className="form-note">Up to 6 photos. Tip: four-corner photos (front, rear, both sides) plus close-ups of the damage get you the fastest estimate. Or text photos to <a href="tel:+18182817757" style={{ color: "var(--acc)" }}>(818) 281-7757</a> after sending.</p>
-      <label>Need a Tesla rental while we repair?</label>
-      <select name="rental"><option>Yes</option><option>Not sure yet</option><option>No</option></select>
-      <button className="btn" type="submit" disabled={status === "sending"} style={{ marginTop: 24, width: "100%" }}>
-        {status === "sending" ? "Sending…" : "Send accident intake"}
-      </button>
-      {status === "error" && <ErrorNote error={error} />}
       {privacyNote}
     </form>
   );
