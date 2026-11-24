@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CityServicePage, { type CityPageData } from "@/components/CityServicePage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision-repair-north-hollywood" },
   title: "Tesla Collision Repair in North Hollywood | EV+ Auto Repair",
   description:
     "Tesla collision repair near North Hollywood — hit-and-run damage, insurance claims, towing, ADAS calibration. ~10 min away. (818) 281-7757.",

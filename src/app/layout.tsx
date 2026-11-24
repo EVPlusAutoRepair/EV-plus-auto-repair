@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://evplusautorepair.com"),
   title: "Tesla Service & Collision Repair in Los Angeles | EV+ Auto Repair",
   description:
-    "Tesla service and EV collision repair in Los Angeles. Maintenance, batteries, accident repair, insurance claims. Family-owned, Sun Valley. (818) 281-7757.",
+    "Tesla service, EV body shop & collision repair in Los Angeles. Maintenance, batteries, accident repair, insurance claims. Family-owned, Sun Valley. (818) 281-7757.",
+  alternates: { canonical: "https://evplusautorepair.com/" },
   openGraph: {
     title: "EV+ Auto Repair — Independent Tesla Service & Collision Repair, Los Angeles",
     description:

@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/16v-battery-service" },
   title: "Tesla 16V Lithium Battery Service in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla 16V lithium low-voltage battery service in Sun Valley, LA. Newer Teslas use 16V lithium, not 12V lead-acid—we service the right one. Free estimates: (818) 281-7757.",

@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/diagnostics" },
   title: "Tesla Diagnostics in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla diagnostics in Sun Valley, LA—free 1-hour inspection for suspension, 12V, radiator and collision concerns; a paid 48-hour diagnostic appointment for AC, Toolbox and complex problems. Call/text (818) 281-7757.",

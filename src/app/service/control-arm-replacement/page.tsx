@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/control-arm-replacement" },
   title: "Tesla Control Arm Replacement in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla control arm replacement in Sun Valley, LA — full arms, creaks, clunks & uneven tire wear fixed right. Alignment check included. Tesla-only. Free estimates: (818) 281-7757.",

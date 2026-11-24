@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CityServicePage, { type CityPageData } from "@/components/CityServicePage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/tesla-12v-battery-replacement-burbank" },
   title: "Tesla 12V Battery Replacement in Burbank | EV+ Auto Repair",
   description:
     "Tesla 12V battery testing & replacement near Burbank — warning signs, dead-car help, quick in-shop swap. Free inspection: (818) 281-7757.",

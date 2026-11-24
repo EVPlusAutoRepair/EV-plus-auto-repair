@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { PRODUCTS } from "./products";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/shop" },
   title: "Shop Tesla Accessories | EV+ Auto Repair",
   description:
     "Genuine Tesla accessories from EV+ Auto Repair in Sun Valley, LA. 128GB USB flash drives for Dashcam & Sentry Mode, including the newer flat design. Shipped anywhere in the US. (818) 281-7757.",

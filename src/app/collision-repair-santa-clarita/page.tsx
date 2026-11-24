@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CityServicePage, { type CityPageData } from "@/components/CityServicePage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision-repair-santa-clarita" },
   title: "Tesla Collision Repair in Santa Clarita | EV+ Auto Repair",
   description:
     "Tesla collision repair near Santa Clarita — structural repair, ADAS calibration, insurance claims handled. ~25 min down the 5. (818) 281-7757.",

@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-charge-port" },
   title: "Tesla Charge Port Repair in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla charge port and charge port door repair in Sun Valley, LA. Door won't open or close? Charging issues at the port? Free estimates: (818) 281-7757.",

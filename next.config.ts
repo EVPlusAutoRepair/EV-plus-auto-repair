@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
       { source: "/product-page/:slug*", destination: "/shop", permanent: true },
       { source: "/category/:slug*", destination: "/shop", permanent: true },
       { source: "/body-repair", destination: "/collision", permanent: true },
+      // Nov 23, 2026: /services was a Wix-era services index still getting
+      // Google impressions (62) and landing on a 404 — send it to /service.
+      { source: "/services", destination: "/service", permanent: true },
       { source: "/checkout", destination: "/shop", permanent: true },
       // Nov 2, 2026: Sherman Oaks suspension page replaced by the broader
       // Los Angeles suspension page — client-geography data showed zero

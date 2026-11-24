@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-ac-not-cold" },
   title: "Tesla AC Not Cold? Repair in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla AC blowing warm or weak in Sun Valley, LA? Cabin filter, clogged radiator/condenser, or refrigerant—we find why. Free estimates: (818) 281-7757.",

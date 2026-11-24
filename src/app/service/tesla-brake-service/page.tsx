@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-brake-service" },
   title: "Tesla Brake Service & Pads in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla brake pads, rotors, squeal or grinding in Sun Valley, LA. EV brakes last longer—but they still need service. Free estimates: (818) 281-7757.",

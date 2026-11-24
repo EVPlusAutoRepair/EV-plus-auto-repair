@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision/after-an-accident" },
   title: "After an Accident: Tesla Collision Help | EV+ Auto Repair",
   description:
     "Hit in your Tesla? EV+ Auto Repair in Sun Valley, LA explains what to do after an accident — estimates, insurance, frame, airbags, rentals. (818) 281-7757.",

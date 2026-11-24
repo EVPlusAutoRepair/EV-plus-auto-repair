@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-wiper-blade-replacement" },
   title: "Tesla Wiper Blade Replacement in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla wiper blade replacement in Sun Valley, LA. Streaking, skipping, or chattering blades? Fresh blades fitted fast. Free estimates: (818) 281-7757.",

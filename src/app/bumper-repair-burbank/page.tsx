@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CityServicePage, { type CityPageData } from "@/components/CityServicePage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/bumper-repair-burbank" },
   title: "Tesla Bumper Repair in Burbank | EV+ Auto Repair",
   description:
     "Tesla bumper repair near Burbank — sensor checks, paint matching, insurance handled. About 10 minutes away. Free estimates: (818) 281-7757.",

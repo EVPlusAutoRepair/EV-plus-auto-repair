@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-toolbox-diagnostics" },
   title: "Tesla Toolbox Diagnostics in Los Angeles | EV+ Auto Repair",
   description:
     "What is Tesla Toolbox? Tesla's own diagnostic software explained — fault codes, tests, calibration — and how Tesla diagnostics work at EV+ in LA.",

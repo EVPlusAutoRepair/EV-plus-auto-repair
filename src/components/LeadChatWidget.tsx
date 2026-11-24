@@ -47,6 +47,10 @@ export default function LeadChatWidget() {
   const [showInvite, setShowInvite] = useState(true);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [stepIdx, setStepIdx] = useState(0);
+  // Mirror of stepIdx for the mount-time pagehide listener: the listener
+  // closes over mount-time state, so chat_partial's step param was always
+  // "phone". The ref is updated everywhere setStepIdx is called (Nov 23, 2026).
+  const stepIdxRef = useRef(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [input, setInput] = useState("");
   const boxRef = useRef<HTMLDivElement | null>(null);
@@ -56,7 +60,8 @@ export default function LeadChatWidget() {
   const partialSentRef = useRef(false);
 
   // The /book form already captures all of this — no chat bubble there.
-  if (pathname === "/book") return null;
+  // (Guard lives at the return, AFTER all hooks — an early return here
+  // changed the hook count on client-side navigation to/from /book.)
 
   const sendLead = (partial: boolean) => {
     const a = answersRef.current;
@@ -85,7 +90,7 @@ export default function LeadChatWidget() {
     const phoneDigits = (a.phone || "").replace(/\D/g, "");
     const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email || "");
     if (phoneDigits.length >= 7 || hasEmail) {
-      track("chat_partial", { step: STEPS[stepIdx]?.key || "" });
+      track("chat_partial", { step: STEPS[stepIdxRef.current]?.key || "" });
     }
     sendLead(true);
   };
@@ -139,6 +144,7 @@ export default function LeadChatWidget() {
     if (stepIdx + 1 < STEPS.length) {
       setMsgs((m) => [...m, { role: "user", content: v }, { role: "assistant", content: STEPS[stepIdx + 1].question }]);
       setStepIdx(stepIdx + 1);
+      stepIdxRef.current = stepIdx + 1;
     } else {
       doneRef.current = true;
       setMsgs((m) => [
@@ -147,6 +153,7 @@ export default function LeadChatWidget() {
         { role: "assistant", content: `Thanks, ${next.firstName} — we've got it. We'll call or text you shortly.` },
       ]);
       setStepIdx(stepIdx + 1);
+      stepIdxRef.current = stepIdx + 1;
       track("chat_submit");
       sendLead(false);
     }
@@ -155,6 +162,7 @@ export default function LeadChatWidget() {
   const newChat = () => {
     setMsgs([{ role: "assistant", content: STEPS[0].question }]);
     setStepIdx(0);
+    stepIdxRef.current = 0;
     setAnswers({});
     answersRef.current = {};
     doneRef.current = false;
@@ -170,6 +178,9 @@ export default function LeadChatWidget() {
 
   const step = STEPS[stepIdx];
   const done = stepIdx >= STEPS.length;
+
+  // The /book form already captures all of this — no chat bubble there.
+  if (pathname === "/book") return null;
 
   return (
     <>

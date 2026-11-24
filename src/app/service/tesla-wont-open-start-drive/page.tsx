@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-wont-open-start-drive" },
   title: "Tesla Won't Open, Start or Drive? LA Fix | EV+ Auto Repair",
   description:
     "Tesla door won't open, key not detected, or car won't go into drive? Sun Valley, LA diagnostics find the fault fast. Free estimates: (818) 281-7757.",

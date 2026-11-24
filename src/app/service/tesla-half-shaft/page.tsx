@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-half-shaft" },
   title: "Tesla Half Shaft & CV Axle Repair in LA | EV+ Auto Repair",
   description:
     "Clicking when turning your Tesla in Sun Valley, LA? Worn half shafts / CV axles are a common cause—we diagnose first. Free estimates: (818) 281-7757.",

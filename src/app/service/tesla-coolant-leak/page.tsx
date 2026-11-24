@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-coolant-leak" },
   title: "Tesla Coolant Leak Repair in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla coolant leak or low coolant warning in Sun Valley, LA? We trace cooling system leaks and fix them right. Free estimates: (818) 281-7757.",

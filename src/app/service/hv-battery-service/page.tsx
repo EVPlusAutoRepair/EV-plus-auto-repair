@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/hv-battery-service" },
   title: "Tesla HV Battery Replacement in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla high-voltage battery replacement in Sun Valley, LA. We replace failed packs with low-mileage used batteries. Free estimates: call/text (818) 281-7757.",

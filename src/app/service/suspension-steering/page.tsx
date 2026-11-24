@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/suspension-steering" },
   title: "Tesla Suspension in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla suspension & steering repair in Sun Valley, LA—creaks, vibrations, control arms, bushings. Tesla-only shop. Free estimates: (818) 281-7757.",

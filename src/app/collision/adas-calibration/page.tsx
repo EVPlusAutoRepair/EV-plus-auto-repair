@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision/adas-calibration" },
   title: "ADAS Calibration in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla ADAS & camera calibration in Sun Valley, LA after collision or windshield repair. Autopilot systems recalibrated. Call/text (818) 281-7757.",

@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { getPublishedPosts } from "./posts";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/blog" },
   title: "EV+ Blog—Tesla Tips From the Shop | EV+ Auto Repair",
   description:
     "Tesla maintenance, battery, and repair knowledge from the technicians at EV+ Auto Repair in Sun Valley, Los Angeles. Real shop experience, no fluff.",

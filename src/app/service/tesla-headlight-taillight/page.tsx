@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-headlight-taillight" },
   title: "Tesla Headlight Replacement in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla headlight and taillight replacement in Sun Valley, LA. Dim, dead, foggy, or crash-damaged lights? We replace them. Free estimates: (818) 281-7757.",

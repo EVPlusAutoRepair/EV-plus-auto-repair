@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/drive-unit-bushing-replacement" },
   title: "Tesla Drive Unit Bushing Replacement in Los Angeles | EV+ Auto Repair",
   description:
     "Kick or vibration under acceleration? A torn drive unit bushing is a common cause. EV+ replaces it in Sun Valley, LA. Free inspections: call/text (818) 281-7757.",

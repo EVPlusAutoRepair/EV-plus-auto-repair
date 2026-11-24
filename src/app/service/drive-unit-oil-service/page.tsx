@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/drive-unit-oil-service" },
   title: "Tesla Drive Unit Oil in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla drive-unit oil service in Sun Valley, LA. “Lifetime fluid” isn’t—correct fluid & filter per model year. Free estimates: (818) 281-7757.",

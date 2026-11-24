@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-leaks-smells-range" },
   title: "Tesla Leak, Smell & Range Loss Diagnosis LA | EV+ Auto Repair",
   description:
     "Tesla fluid leak, burning smell, or range dropped suddenly? Sun Valley, LA diagnostics find the cause fast — book today. Free estimates: (818) 281-7757.",

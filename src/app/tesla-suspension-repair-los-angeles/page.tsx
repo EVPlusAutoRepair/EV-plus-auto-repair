@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CityServicePage, { type CityPageData } from "@/components/CityServicePage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/tesla-suspension-repair-los-angeles" },
   title: "Tesla Suspension Repair in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla control arm & suspension repair in Los Angeles — creaking, clunking, uneven tire wear. Full arm, never bushing-only. Free inspection (818) 281-7757.",

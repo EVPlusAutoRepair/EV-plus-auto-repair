@@ -21,6 +21,7 @@ export async function generateMetadata({
   return {
     title: `${p.name} — ${p.priceLabel} | EV+ Auto Repair`,
     description: `${p.name} for ${p.priceLabel}. ${p.tagline} USPS shipping anywhere in the US. EV+ Auto Repair, (818) 281-7757.`,
+    alternates: { canonical: `https://evplusautorepair.com/shop/${slug}` },
   };
 }
 

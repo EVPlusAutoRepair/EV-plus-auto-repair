@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-software-update" },
   title: "Tesla Software Update Problems in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla software update help in Sun Valley, LA. Update stuck, failed, or acting odd after one? We diagnose update problems. Free estimates: (818) 281-7757.",

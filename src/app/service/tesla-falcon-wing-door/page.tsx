@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-falcon-wing-door" },
   title: "Tesla Model X Falcon Wing Door Repair in LA | EV+ Auto Repair",
   description:
     "Model X falcon wing door won't open or close? EV+ Auto Repair in Sun Valley, LA diagnoses sensor and alignment issues. Free estimates: (818) 281-7757.",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CityServicePage, { type CityPageData } from "@/components/CityServicePage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision-repair-tujunga" },
   title: "Tesla Collision Repair in Tujunga | EV+ Auto Repair",
   description:
     "Tesla collision repair near Tujunga — structural repair, ADAS calibration, insurance claims handled. Sun Valley shop, ~10 min away. (818) 281-7757.",

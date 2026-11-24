@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CityServicePage, { type CityPageData } from "@/components/CityServicePage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision-repair-los-angeles" },
   title: "Los Angeles Tesla Collision Repair | EV+ Auto Repair",
   description:
     "Tesla & EV collision repair in Los Angeles — structural repair, ADAS calibration, insurance claims handled. Family-owned, Sun Valley. (818) 281-7757.",

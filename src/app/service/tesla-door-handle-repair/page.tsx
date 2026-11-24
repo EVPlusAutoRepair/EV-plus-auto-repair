@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-door-handle-repair" },
   title: "Tesla Door Handle Repair in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla door handle repair in Sun Valley, LA. Handle won't present, press, or open? We diagnose and fix Tesla door handles. Free estimates: (818) 281-7757.",

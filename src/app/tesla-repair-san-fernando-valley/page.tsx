@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/tesla-repair-san-fernando-valley" },
   title: "Tesla Repair in San Fernando Valley | EV+ Auto Repair",
   description:
     "Tesla service & EV collision repair for the San Fernando Valley. Family-owned shop in Sun Valley — maintenance, batteries, accident repair, free inspections. Call (818) 281-7757.",

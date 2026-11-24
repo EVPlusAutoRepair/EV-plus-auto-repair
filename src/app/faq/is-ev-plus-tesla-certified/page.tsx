@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/faq/is-ev-plus-tesla-certified" },
   title: "Is EV+ Tesla Certified? Independent Tesla Shop in Los Angeles | EV+ Auto Repair",
   description:
     "EV+ Auto Repair is not Tesla-certified, but we are approved to order genuine Tesla parts through Tesla's EPC catalog. Independent Tesla shop in Sun Valley, LA.",

@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tire-rotation" },
   title: "Tesla Tire Rotation in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla tire rotation in Sun Valley, LA. EVs eat tires unevenly—rotation every 6,250 miles keeps them wearing even. Free estimates: (818) 281-7757.",

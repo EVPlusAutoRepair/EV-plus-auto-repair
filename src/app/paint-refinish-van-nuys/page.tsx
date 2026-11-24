@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CityServicePage, { type CityPageData } from "@/components/CityServicePage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/paint-refinish-van-nuys" },
   title: "Tesla Paint & Refinish in Van Nuys | EV+ Auto Repair",
   description:
     "Tesla paint matching and refinishing near Van Nuys — factory colors, proper blending, booth refinishing. Free estimates: (818) 281-7757.",

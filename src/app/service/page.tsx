@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import FaqSchema from "@/components/FaqSchema";
+import TrackedLink from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service" },
   title: "Tesla Service in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla maintenance & repair in Los Angeles: inspections, drive-unit oil, suspension, 12V & HV batteries, diagnostics. Free estimates: (818) 281-7757.",
@@ -47,11 +49,11 @@ export default function ServiceCenter() {
         <div className="wrap">
           <div className="svc-grid">
             {services.map((s) => (
-              <a className="svc" href={s.href} key={s.t}>
+              <TrackedLink className="svc" href={s.href} page="service" card={s.t} key={s.t}>
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
                 <span className="more">Learn more →</span>
-              </a>
+              </TrackedLink>
             ))}
           </div>
 

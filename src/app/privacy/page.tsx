@@ -3,6 +3,7 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/privacy" },
   title: "Privacy Policy | EV+ Auto Repair",
   description:
     "How EV+ Auto Repair collects, uses, and protects your information when you request service or an estimate.",

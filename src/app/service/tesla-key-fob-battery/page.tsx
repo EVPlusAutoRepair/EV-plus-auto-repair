@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-key-fob-battery" },
   title: "Tesla Key Fob Battery Service in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla key fob battery replacement in Sun Valley, LA. Fob not detected or range fading? Quick battery swap and key checks. Free estimates: (818) 281-7757.",

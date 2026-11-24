@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision/gas-vehicle-collision" },
   title: "Auto Body Repair in Los Angeles | EV+ Auto Repair",
   description:
     "Auto body & collision repair for gas vehicles in Sun Valley, LA. Tesla-first shop, same quality bodywork. Free estimates: (818) 281-7757.",

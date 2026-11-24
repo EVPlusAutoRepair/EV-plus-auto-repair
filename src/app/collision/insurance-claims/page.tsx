@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision/insurance-claims" },
   title: "Tesla Claims Help in Los Angeles | EV+ Auto Repair",
   description:
     "We handle your Tesla insurance claim in Sun Valley, LA—adjusters, supplements, approvals. You just drive. Free estimates: (818) 281-7757.",

@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/cabin-filters-radiator-cleaning" },
   title: "Tesla Cooling Service in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla cabin filter replacement & radiator cleaning in Sun Valley, LA. Better airflow, cooling & AC. Tesla-only. Free estimates: (818) 281-7757.",

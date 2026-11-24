@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/about" },
   title: "About EV+ Auto Repair | Sun Valley, Los Angeles",
   description:
     "Meet Tracey — the voice behind EV+ Auto Repair's educational Tesla content on TikTok, Instagram, and Facebook. Family-operated in Sun Valley since 2016.",

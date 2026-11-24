@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-noises-vibrations" },
   title: "Tesla Noises & Vibrations Fixed in LA | EV+ Auto Repair",
   description:
     "Tesla clicking, rattling, humming or shaking in Sun Valley, LA? We diagnose noises, vibrations & pulling to one side. Free estimates: (818) 281-7757.",

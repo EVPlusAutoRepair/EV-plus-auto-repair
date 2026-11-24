@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/maintenance-inspections" },
   title: "Tesla Maintenance in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla maintenance & free inspections in Sun Valley, LA. Cabin filters, 12V battery, suspension checks—Tesla-only. Free estimates: (818) 281-7757.",

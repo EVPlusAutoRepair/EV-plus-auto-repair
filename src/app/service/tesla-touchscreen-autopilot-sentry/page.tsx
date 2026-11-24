@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-touchscreen-autopilot-sentry" },
   title: "Tesla Screen & Autopilot Repair in LA | EV+ Auto Repair",
   description:
     "Tesla touchscreen frozen or black, Autopilot unavailable, Sentry Mode not recording? Sun Valley, LA diagnostics. Free estimates: (818) 281-7757.",

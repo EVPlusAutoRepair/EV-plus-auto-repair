@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CityServicePage, { type CityPageData } from "@/components/CityServicePage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision-repair-reseda" },
   title: "Tesla Collision Repair in Reseda | EV+ Auto Repair",
   description:
     "Tesla collision repair near Reseda — structural repair, ADAS calibration, insurance claims handled. Sun Valley shop, ~25 min away. (818) 281-7757.",

@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision/paint-refinishing" },
   title: "Tesla Paint Repair in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla paint repair & refinishing in Sun Valley, LA. Factory paint matching & blending, done right. Free estimates: call/text (818) 281-7757.",

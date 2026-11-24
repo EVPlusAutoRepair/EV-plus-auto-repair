@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-power-steering-suspension" },
   title: "Tesla Power Steering & Suspension Repair LA | EV+ Auto Repair",
   description:
     "Tesla steering vibration, power steering or suspension issues in Sun Valley, LA? Struts, shocks, sway bars and more. Free estimates: (818) 281-7757.",

@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { rentalsTeslas } from "../img/rentals";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/rentals" },
   title: "On-Site Tesla Rentals | EV+ Auto Repair",
   description:
     "Drop off your Tesla, drive off in a Tesla. EV+ Auto Rentals LLC operates on-site at EV+ Auto Repair in Sun Valley—stay in a Tesla while yours is repaired. (818) 281-7757.",

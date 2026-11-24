@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-window-regulator" },
   title: "Tesla Window Regulator Repair in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla window regulator repair in Sun Valley, LA. Window stuck, slow, or noisy? We diagnose regulator and motor faults. Free estimates: (818) 281-7757.",

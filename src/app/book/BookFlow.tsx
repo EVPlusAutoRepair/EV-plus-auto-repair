@@ -195,21 +195,28 @@ function useBookingDraft(lane: "service" | "accident") {
     };
   }, [notifyPartial]);
 
+  // GA4 funnel: first keystroke in the form. Fires once per form mount.
+  // Exposed as markStarted so goStep2 can also fire it: a restored draft
+  // pre-fills name+phone without any typing, so a visitor can reach step 2
+  // with booking_start never fired (Nov 23, 2026 fix).
+  const trackStart = useCallback(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    try {
+      const w = window as unknown as {
+        gtag?: (command: string, event: string, params?: Record<string, string>) => void;
+      };
+      w.gtag?.("event", "booking_start", { lane, method: "website_form" });
+    } catch {}
+  }, [lane]);
+
   const onInput = useCallback(() => {
     const form = formRef.current;
     if (!form) return;
     // GA4 funnel: first keystroke in the form. Fires once per form mount,
     // so the funnel reads views -> lane picked -> started typing -> submitted.
     // Fire-and-forget — never let analytics break a booking.
-    if (!startedRef.current) {
-      startedRef.current = true;
-      try {
-        const w = window as unknown as {
-          gtag?: (command: string, event: string, params?: Record<string, string>) => void;
-        };
-        w.gtag?.("event", "booking_start", { lane, method: "website_form" });
-      } catch {}
-    }
+    trackStart();
     const data = new FormData(form);
     const obj: Record<string, string> = {};
     data.forEach((v, k) => {
@@ -229,7 +236,7 @@ function useBookingDraft(lane: "service" | "accident") {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { formRef, onInput, markSent };
+  return { formRef, onInput, markSent, markStarted: trackStart };
 }
 
 // GA4 funnel: which step of the two-step form a visitor reaches, so the
@@ -276,6 +283,7 @@ function ServiceForm({ defaultService }: { defaultService?: string | null }) {
   const goStep2 = () => {
     const form = draft.formRef.current;
     if (!form || !step1Valid(form)) return;
+    draft.markStarted();
     trackBookingStep("service", 2);
     setStep(2);
   };
@@ -360,6 +368,7 @@ function AccidentForm() {
   const goStep2 = () => {
     const form = draft.formRef.current;
     if (!form || !step1Valid(form)) return;
+    draft.markStarted();
     trackBookingStep("accident", 2);
     setStep(2);
   };

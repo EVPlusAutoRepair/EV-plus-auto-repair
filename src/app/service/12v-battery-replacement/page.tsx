@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/12v-battery-replacement" },
   title: "Tesla 12V Battery Service in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla 12V battery testing & replacement in Sun Valley, LA. Dead Tesla? The little battery causes big problems. Fast testing, same-day replacement. Free estimates: (818) 281-7757.",

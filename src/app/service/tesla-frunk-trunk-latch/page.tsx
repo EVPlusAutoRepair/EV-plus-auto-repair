@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/tesla-frunk-trunk-latch" },
   title: "Tesla Frunk & Trunk Latch Repair in LA | EV+ Auto Repair",
   description:
     "Tesla frunk or trunk won't open, close, or latch in Sun Valley, LA? We fix latch and strut issues on all Tesla models. Free estimates: (818) 281-7757.",

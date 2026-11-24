@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import InstagramEmbed from "@/components/InstagramEmbed";
+import BlogEngagement from "@/components/BlogEngagement";
 import { POSTS, getPost, getRelated, isPublished, type Block } from "../posts";
 import { connection } from "next/server";
 
@@ -25,6 +26,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.description,
+    alternates: { canonical: `https://evplusautorepair.com/blog/${slug}` },
     openGraph: {
       title: post.title,
       description: post.description,
@@ -82,6 +84,7 @@ async function PostContent({ slug }: { slug: string }) {
   return (
     <>
       <SiteNav />
+      <BlogEngagement slug={slug} />
       <div className="page-hero">
         <div className="wrap">
           <div className="kicker">EV+ Blog</div>

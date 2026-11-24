@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/collision/before-after-gallery" },
   title: "Tesla Before & After in Los Angeles | EV+ Auto Repair",
   description:
     "Before & after Tesla collision repairs at EV+ Auto Repair, Sun Valley, LA. Real repairs, factory results. Free estimates: (818) 281-7757.",

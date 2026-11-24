@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/service/radiator-condenser-cleaning" },
   title: "Tesla Radiator & Condenser Cleaning in Los Angeles | EV+ Auto Repair",
   description:
     "Tesla radiator & condenser cleaning in Sun Valley, LA — $150, once a year. Tesla charges $330-$350 for the same job. Better cooling, better AC. Free estimates: (818) 281-7757.",

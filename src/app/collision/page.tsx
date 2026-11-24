@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import FaqSchema from "@/components/FaqSchema";
+import TrackedLink from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
-  title: "Tesla Collision Repair in Los Angeles | EV+ Auto Repair",
+  title: "Tesla Body Repair & Collision in Los Angeles | EV+ Auto Repair",
   description:
-    "Tesla collision repair in Los Angeles — structural repair, paint matching, ADAS calibration, insurance claims handled. Free estimates: (818) 281-7757.",
+    "Tesla body shop in Los Angeles: EV collision & body repair, structural repair, paint matching, ADAS calibration, insurance handled. Free estimates: (818) 281-7757.",
+  alternates: { canonical: "https://evplusautorepair.com/collision" },
 };
 
 const services = [
@@ -50,11 +52,11 @@ export default function CollisionCenter() {
         <div className="wrap">
           <div className="svc-grid">
             {services.map((s) => (
-              <a className="svc" href={s.href} key={s.t}>
+              <TrackedLink className="svc" href={s.href} page="collision" card={s.t} key={s.t}>
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
                 <span className="more">Learn more →</span>
-              </a>
+              </TrackedLink>
             ))}
           </div>
 

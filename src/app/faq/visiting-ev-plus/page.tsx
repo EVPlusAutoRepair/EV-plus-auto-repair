@@ -5,6 +5,7 @@ import FaqSchema from "@/components/FaqSchema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://evplusautorepair.com/faq/visiting-ev-plus" },
   title: "Visiting EV+ Auto Repair | Tesla Service in Sun Valley, Los Angeles",
   description:
     "Visiting EV+ Auto Repair in Sun Valley, LA? Tesla service hours, location, walk-ins, same-day jobs, and what to expect. 9755 Glenoaks Blvd. Call/text (818) 281-7757.",
