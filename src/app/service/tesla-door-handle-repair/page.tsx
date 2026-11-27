@@ -64,7 +64,7 @@ export default function DoorHandleRepair() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Not all Tesla handles work the same way.</h2>
             <p className="lede">Across the Tesla lineup there are different handle designs—flush handles you press and handles that present themselves—and each fails in its own way. We diagnose by your car&rsquo;s actual setup rather than guessing from the model name, and we fit the correct handle assembly for your car.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

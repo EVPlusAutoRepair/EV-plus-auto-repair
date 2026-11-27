@@ -60,7 +60,7 @@ export default function TeslaBrakeService() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Light use is its own kind of wear.</h2>
             <p className="lede">On a gas car, brakes wear out from use. On a Tesla, they can fail from lack of it—corrosion on rotors that rarely get cleaned by braking, calipers that stick after long periods of light duty. A shop that only knows gas cars can miss that completely. We check for it because we see Teslas every day.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

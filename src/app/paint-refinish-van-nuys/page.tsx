@@ -33,7 +33,7 @@ const data: CityPageData = {
         "Blending into adjacent panels — no hard paint lines",
         "Bumpers, panels, and full refinishing after collision repair",
         "Insurance paint supplements handled on claim work",
-        "6-12 months labor warranty",
+        "12 months labor warranty",
         "Family-owned since 2016 — Teslas are our specialty",
       ],
     },

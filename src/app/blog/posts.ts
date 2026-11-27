@@ -678,7 +678,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "What a full replacement gets you" },
       {
         type: "p",
-        text: "A new control arm means new bushings, new ball joints, and straight, unworn metal — everything in that corner of the suspension back to spec at once. Then we align it, road test it, and back the labor with our 6-12 month labor warranty. It's the repair done once, done right.",
+        text: "A new control arm means new bushings, new ball joints, and straight, unworn metal — everything in that corner of the suspension back to spec at once. Then we align it, road test it, and back the labor with our 12-month labor warranty. It's the repair done once, done right.",
       },
       {
         type: "p",
@@ -696,7 +696,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "Is the repair covered by a warranty?",
-        a: "Yes. Our labor is backed by a 6-12 month labor warranty, depending on the job. We'll tell you exactly what yours covers before any work starts.",
+        a: "Yes. Our labor is backed by a 12-month labor warranty, depending on the job. We'll tell you exactly what yours covers before any work starts.",
       },
       {
         q: "Do you work on non-Tesla vehicles?",
@@ -768,7 +768,7 @@ export const POSTS: Post[] = [
       },
       {
         q: "Is the repair work warrantied?",
-        a: "Yes. Our collision work is backed by our 6-12 month labor warranty. We'll go over exactly what's covered for your repair before we start.",
+        a: "Yes. Our collision work is backed by our 12-month labor warranty. We'll go over exactly what's covered for your repair before we start.",
       },
     ],
     serviceLink: { href: "/collision", label: "Collision center" },
@@ -854,7 +854,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "What a clogged condenser actually does" },
       { type: "p", text: "When airflow through the condenser drops, your AC works harder for less cooling. The classic complaint is AC that feels weak at idle or in stop-and-go traffic but fine on the freeway — at speed, ram air compensates; at a standstill, nothing does. Less obvious is what happens to the battery. The thermal management system shares that cooling loop, so a clogged radiator means the car works harder to keep the battery at temperature. That costs efficiency every single day, and over time the battery spends more hours outside its ideal temperature range. The cooling fan also runs louder and longer trying to compensate, which is why 'my Tesla sounds like a jet preparing for takeoff' is a sentence we hear every summer." },
       { type: "myth", label: "The myth, busted", text: "Radiators are a gas-car thing. A Tesla has no engine to overheat, but it has plenty of heat to reject — from the battery, the drive unit, and the power electronics. The radiator and condenser work every time you drive. Ignore them and the entire thermal system pays for it." },
-      { type: "p", text: "The signs are straightforward: weak AC, especially at low speeds; the cooling fan roaring constantly; visible debris packed in the lower grille; in bad cases, thermal warnings on the screen. But by the time you notice symptoms, airflow has been restricted for a while — which is why we recommend cleaning roughly once a year, ideally in spring before AC season hits. Our radiator and condenser cleaning is $150. We remove the front ducting, clear the debris packed between the condenser and radiator where a hose cannot reach, straighten bent fins, and verify fan operation. It is something we check during the free 1-hour inspection, so if you are already coming in, we will tell you honestly whether yours needs it. No upsell — if it is clean, we will tell you it is clean. The work carries our 6–12 month labor warranty." },
+      { type: "p", text: "The signs are straightforward: weak AC, especially at low speeds; the cooling fan roaring constantly; visible debris packed in the lower grille; in bad cases, thermal warnings on the screen. But by the time you notice symptoms, airflow has been restricted for a while — which is why we recommend cleaning roughly once a year, ideally in spring before AC season hits. Our radiator and condenser cleaning is $150. We remove the front ducting, clear the debris packed between the condenser and radiator where a hose cannot reach, straighten bent fins, and verify fan operation. It is something we check during the free 1-hour inspection, so if you are already coming in, we will tell you honestly whether yours needs it. No upsell — if it is clean, we will tell you it is clean. The work carries our 12-month labor warranty." },
       { type: "p", text: "If your AC is not what it used to be, or it has been a year since the last cleaning, book a free inspection online or call us at (818) 281-7757. Family-owned in Sun Valley since 2016, Tesla is all we do. It is a small service that protects very expensive parts." },
     ],
     faqs: [
@@ -903,7 +903,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "What happens when a shop skips it" },
       {
         type: "p",
-        text: "Here's the unsettling part: a Tesla with uncalibrated cameras usually still drives fine. What breaks is quieter. Autopilot may refuse to engage. Lane keeping can wander. Blind-spot warnings might cry wolf — or stay silent when they matter most. Automatic emergency braking can't be trusted to judge distances it's mismeasuring. Sometimes the car throws camera-related warnings; sometimes it throws nothing at all while its safety systems quietly underperform. If your Tesla has had body work, glass replacement, or any repair near a camera, ask the shop directly whether calibration was performed and verified — and don't accept a vague answer. At EV+, ADAS calibration is part of every qualifying repair: not an add-on, not a surprise line item. Our collision center handles all EVs plus gas vehicles, every job carries our 6–12 month labor warranty, and if your car needs to stay with us, we have Tesla rentals available on-site, subject to availability. Call (818) 281-7757 or book a free inspection online.",
+        text: "Here's the unsettling part: a Tesla with uncalibrated cameras usually still drives fine. What breaks is quieter. Autopilot may refuse to engage. Lane keeping can wander. Blind-spot warnings might cry wolf — or stay silent when they matter most. Automatic emergency braking can't be trusted to judge distances it's mismeasuring. Sometimes the car throws camera-related warnings; sometimes it throws nothing at all while its safety systems quietly underperform. If your Tesla has had body work, glass replacement, or any repair near a camera, ask the shop directly whether calibration was performed and verified — and don't accept a vague answer. At EV+, ADAS calibration is part of every qualifying repair: not an add-on, not a surprise line item. Our collision center handles all EVs plus gas vehicles, every job carries our 12-month labor warranty, and if your car needs to stay with us, we have Tesla rentals available on-site, subject to availability. Call (818) 281-7757 or book a free inspection online.",
       },
     ],
     faqs: [
@@ -962,7 +962,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "How the repair works" },
       {
         type: "p",
-        text: "Once we find the leak, the fix is usually straightforward: replace the damaged pipe, hose, or fitting, refill the system with the correct coolant, bleed the air out properly, and verify the repair holds under pressure. The critical part is the diagnosis — coolant travels, so the wettest spot isn't always the source, and guessing means replacing parts until the leak stops. Our $180 diagnostic applies here, and it's credited toward the repair. The work carries our 6–12 month labor warranty. If your car needs to stay with us, we have Tesla rentals available on-site, subject to availability.",
+        text: "Once we find the leak, the fix is usually straightforward: replace the damaged pipe, hose, or fitting, refill the system with the correct coolant, bleed the air out properly, and verify the repair holds under pressure. The critical part is the diagnosis — coolant travels, so the wettest spot isn't always the source, and guessing means replacing parts until the leak stops. Our $180 diagnostic applies here, and it's credited toward the repair. The work carries our 12-month labor warranty. If your car needs to stay with us, we have Tesla rentals available on-site, subject to availability.",
       },
       {
         type: "p",
@@ -1089,7 +1089,7 @@ export const POSTS: Post[] = [
       { type: "h2", text: "What replacement involves" },
       {
         type: "p",
-        text: "We remove the worn half shaft and install a replacement axle, torque everything to spec, and road-test to confirm the noise is gone. It's a same-week job in most cases. The work carries our 6–12 month labor warranty, and our service center is Tesla-only — half shafts are something we do regularly, not a job we're figuring out on your car. If your Tesla needs to stay with us, we have Tesla rentals available on-site, subject to availability.",
+        text: "We remove the worn half shaft and install a replacement axle, torque everything to spec, and road-test to confirm the noise is gone. It's a same-week job in most cases. The work carries our 12-month labor warranty, and our service center is Tesla-only — half shafts are something we do regularly, not a job we're figuring out on your car. If your Tesla needs to stay with us, we have Tesla rentals available on-site, subject to availability.",
       },
       {
         type: "p",
@@ -1157,7 +1157,7 @@ export const POSTS: Post[] = [
       },
       {
         type: "p",
-        text: "Booking either one takes about a minute online, or call us at (818) 281-7757 and we'll help you pick. We're family-owned in Sun Valley since 2016, our service center is Tesla-only, and every repair carries our 6–12 month labor warranty. If the car needs to stay with us, we have Teslas available to rent on-site, subject to availability. Come in, get answers, and drive out knowing exactly where you stand.",
+        text: "Booking either one takes about a minute online, or call us at (818) 281-7757 and we'll help you pick. We're family-owned in Sun Valley since 2016, our service center is Tesla-only, and every repair carries our 12-month labor warranty. If the car needs to stay with us, we have Teslas available to rent on-site, subject to availability. Come in, get answers, and drive out knowing exactly where you stand.",
       },
     ],
     faqs: [

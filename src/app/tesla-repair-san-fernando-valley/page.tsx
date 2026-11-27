@@ -72,7 +72,7 @@ export default function SanFernandoValley() {
           <div className="kicker">The shop</div>
           <h2>A Tesla shop that&rsquo;s actually in your neighborhood.</h2>
           <p className="lede">Most Tesla owners in the Valley face the same choice: wait weeks for a Tesla service center appointment, or trust a general shop that rarely sees Teslas. We&rsquo;re the third option — a family-run shop in Sun Valley that works on Teslas all day, every day, since 2016. Maintenance, diagnostics, batteries, suspension, drive units, collision repair — if it&rsquo;s a Tesla, we know it.</p>
-          <p className="lede" style={{ marginTop: 16 }}>Our service center is Tesla-only. Our collision center handles all EVs plus gas vehicles. Every job backs a <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>, and every visit starts with straight answers — if your car&rsquo;s fine, we&rsquo;ll tell you it&rsquo;s fine.</p>
+          <p className="lede" style={{ marginTop: 16 }}>Our service center is Tesla-only. Our collision center handles all EVs plus gas vehicles. Every job backs a <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>, and every visit starts with straight answers — if your car&rsquo;s fine, we&rsquo;ll tell you it&rsquo;s fine.</p>
 
           <div style={{ marginTop: 56 }}>
             <div className="kicker">Areas we serve</div>

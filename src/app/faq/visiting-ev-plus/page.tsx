@@ -80,7 +80,7 @@ export default function VisitingEvPlus() {
             <div className="kicker">The practical part</div>
             <h2>We&rsquo;re a physical shop in Sun Valley.</h2>
             <p className="lede">Service happens at 9755 Glenoaks Blvd, Sun Valley, CA 91352—Mon–Fri 9:00 AM–5:00 PM, Sat 10:00 AM–3:00 PM, closed Sundays. If your car needs to stay, ask about an on-site Tesla rental—optional and based on availability. Call or text (818) 281-7757 with any question before you come.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Every job is backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Every job is backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

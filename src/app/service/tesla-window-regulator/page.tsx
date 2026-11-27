@@ -64,7 +64,7 @@ export default function WindowRegulator() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Windows that do more than go up and down.</h2>
             <p className="lede">Tesla windows work with the doors, the seals, and the car&rsquo;s electronics, so a window fault can show up as a door that won&rsquo;t seal right or a warning on the screen. We check the whole system, not just the window itself, so the repair actually sticks.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

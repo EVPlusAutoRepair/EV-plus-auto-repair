@@ -8,7 +8,7 @@ SHOP FACTS:
 - Hours: Mon–Fri 9:00 AM–5:00 PM, Sat 10:00 AM–3:00 PM, Sun closed.
 - Family-owned and operated since 2016.
 - SERVICE CENTER IS TESLA-ONLY (Model 3, Y, S, X, Cybertruck). Collision/body repair also covers other EVs and gas vehicles.
-- Labor warranty: 6-12 months on repairs.
+- Labor warranty: 12 months on repairs.
 - Free inspections and free estimates. "No our inspections are free. It just allows us and the customer to accurately inspect the issue."
 - Photo updates during repairs.
 - Rentals: EV Plus Auto Rentals LLC (a separate company at the same address as the shop), on-site Tesla rentals when getting service with us; standalone rentals also available. Ask for pricing. 21+, and current full-coverage insurance (limits transferable to the rental) required. Subject to availability.

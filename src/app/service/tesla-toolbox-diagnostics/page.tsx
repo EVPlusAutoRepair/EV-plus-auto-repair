@@ -73,7 +73,7 @@ export default function TeslaToolboxDiagnostics() {
             <div className="kicker">Why it matters</div>
             <h2>Diagnose first. Replace once.</h2>
             <p className="lede">Proper diagnostics matter because guessing is expensive. A warning light can mean a failing part, a bad sensor, a software issue, or a problem upstream of the part that&rsquo;s complaining. Replacing the part the warning names — without testing — is how a simple fix turns into two bills and a car that still isn&rsquo;t right. The diagnostic step is what keeps the repair list honest: fix what&rsquo;s actually wrong, leave what isn&rsquo;t, and tell you what can wait.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Every repair is backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Every repair is backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

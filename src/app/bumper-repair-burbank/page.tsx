@@ -34,7 +34,7 @@ const data: CityPageData = {
         "Factory paint matching and blending",
         "Insurance supplements handled if hidden damage shows up",
         "On-site Tesla rentals, subject to availability",
-        "6-12 months labor warranty",
+        "12 months labor warranty",
       ],
     },
     {

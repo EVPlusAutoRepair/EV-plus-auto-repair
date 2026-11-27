@@ -60,7 +60,7 @@ export default function TeslaACNotCold() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Debris in the radiator area is a Tesla pattern.</h2>
             <p className="lede">Teslas pull a surprising amount of leaves and road debris into the radiator area, and a clogged condenser can&rsquo;t shed heat—so the AC blows warm even when the system itself is healthy. See our <a href="/service/cabin-filters-radiator-cleaning" style={{ color: "var(--acc)" }}>cabin filter &amp; radiator cleaning</a> and <a href="/service/radiator-condenser-cleaning" style={{ color: "var(--acc)" }}>radiator &amp; condenser cleaning</a> pages for what that service covers.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

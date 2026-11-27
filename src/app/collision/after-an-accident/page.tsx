@@ -88,7 +88,7 @@ export default function AfterAnAccident() {
             <div className="kicker">Total loss</div>
             <h2>What &ldquo;totaled&rdquo; actually means.</h2>
             <p className="lede">Being told your Tesla might be a total loss is stressful, and the word gets used loosely. A total loss is your insurer&rsquo;s decision, not the shop&rsquo;s: the insurer compares the cost of repair to the car&rsquo;s value under your policy and decides. A deployed airbag, frame damage, or a big repair bill does not automatically mean the car is totaled — and a car that looks repairable to you can still be totaled if the repair cost is high enough under the policy.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Our part is to give the insurer a thorough, documented estimate so the decision is made on real numbers. If the insurer does total your Tesla, we will walk you through what happens next with the car and the claim. Every repair we do complete is backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Our part is to give the insurer a thorough, documented estimate so the decision is made on real numbers. If the insurer does total your Tesla, we will walk you through what happens next with the car and the claim. Every repair we do complete is backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

@@ -60,7 +60,7 @@ export default function TeslaPowerSteeringSuspension() {
             <div className="kicker">Control arms</div>
             <h2>Control arms: full replacement only.</h2>
             <p className="lede">If the inspection points to control arms, we replace the full control arm—we never replace the bushing on its own. Control arm work is covered in detail on our <a href="/service/control-arm-replacement" style={{ color: "var(--acc)" }}>control arm replacement</a> page and our <a href="/service/suspension-steering" style={{ color: "var(--acc)" }}>suspension &amp; steering</a> page, and replacement is followed by a 4-wheel alignment so the Tesla tracks straight and tires last.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

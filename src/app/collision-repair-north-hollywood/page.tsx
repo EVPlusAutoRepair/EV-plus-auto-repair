@@ -35,7 +35,7 @@ const data: CityPageData = {
         "Insurance documentation and supplements handled",
         "Camera and sensor calibration after repair",
         "On-site Tesla rentals, subject to availability",
-        "6-12 months labor warranty",
+        "12 months labor warranty",
       ],
     },
     {

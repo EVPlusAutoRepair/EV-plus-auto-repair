@@ -70,7 +70,7 @@ export default function SoftwareUpdate() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Updates touch everything in the car.</h2>
             <p className="lede">Because one update touches the screens, the driving systems, and the car&rsquo;s computers all at once, a failed install can look like a dozen different faults. A Tesla-focused diagnostic sorts out which ones are real and which are just the update not finishing.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

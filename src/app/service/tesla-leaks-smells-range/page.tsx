@@ -64,7 +64,7 @@ export default function TeslaLeaksSmellsRange() {
             <div className="kicker">Range &amp; battery worries</div>
             <h2>Check the simple causes before the scary ones.</h2>
             <p className="lede">A sudden range drop or fast battery drain doesn&rsquo;t automatically mean a high-voltage battery problem. In general terms, the 12V battery can mimic serious faults—including scary-sounding battery errors—so we test it early. Cold weather, features that keep the car awake, and cooling-system issues can all eat range too. If a range concern does point to the high-voltage battery, see our <a href="/service/hv-battery-service" style={{ color: "var(--acc)" }}>high-voltage battery service</a>—but start with a diagnostic, not an assumption.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div style={{ marginTop: 56 }}>

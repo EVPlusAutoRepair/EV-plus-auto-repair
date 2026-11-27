@@ -11,7 +11,7 @@ type BookProps = {
 const DEFAULT_META: Metadata = {
   title: "Book Tesla Service or Start an Accident Claim | EV+ Auto Repair",
   description:
-    "Book Tesla service in Los Angeles or start an accident intake with photo estimate. Free inspections, on-site Tesla rentals, 6-12 months labor warranty. Call/text (818) 281-7757.",
+    "Book Tesla service in Los Angeles or start an accident intake with photo estimate. Free inspections, on-site Tesla rentals, 12 months labor warranty. Call/text (818) 281-7757.",
   alternates: { canonical: "https://evplusautorepair.com/book" },
 };
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ searchParams }: BookProps): Promise<Met
     return {
       title: "Book Tesla Service | EV+ Auto Repair",
       description:
-        "Book Tesla service in Los Angeles — maintenance, inspections, batteries, diagnostics. Free inspections, 6-12 months labor warranty. Call/text (818) 281-7757.",
+        "Book Tesla service in Los Angeles — maintenance, inspections, batteries, diagnostics. Free inspections, 12 months labor warranty. Call/text (818) 281-7757.",
       alternates: { canonical: "https://evplusautorepair.com/book" },
     };
   }

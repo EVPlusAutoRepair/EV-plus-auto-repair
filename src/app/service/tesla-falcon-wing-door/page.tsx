@@ -60,7 +60,7 @@ export default function TeslaFalconWingDoor() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Model X only—and it shows.</h2>
             <p className="lede">No other Tesla has falcon wing doors, and no other door on the road works quite like them. That complexity is exactly why diagnosis comes first: a sensor fault, an alignment issue, and a worn hinge can all look identical from the driver&rsquo;s seat, but the fixes are very different.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

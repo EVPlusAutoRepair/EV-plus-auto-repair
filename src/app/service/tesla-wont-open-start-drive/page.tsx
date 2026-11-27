@@ -64,7 +64,7 @@ export default function TeslaWontOpenStartDrive() {
             <div className="kicker">Doors, windows &amp; keys</div>
             <h2>One stuck door can lock you out of the whole car.</h2>
             <p className="lede">Doors that won&rsquo;t open or close, windows that won&rsquo;t go up or down, and keys the car won&rsquo;t recognize are usually tied to the handle, latch, regulator, or the car&rsquo;s low-voltage electronics. We diagnose the specific part before replacing anything—no guessing, no replacing parts until we&rsquo;ve confirmed the fault.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div style={{ marginTop: 56 }}>

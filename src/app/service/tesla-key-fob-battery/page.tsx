@@ -64,7 +64,7 @@ export default function KeyFobBattery() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Your Tesla has more than one key.</h2>
             <p className="lede">Most Teslas can use a key fob, a phone key, and a key card—and when one stops working, the others usually still do. That&rsquo;s your backup to get moving, and it&rsquo;s also how we narrow down the fault: if the phone key works and the fob doesn&rsquo;t, the problem is the fob, not the car.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

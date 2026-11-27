@@ -64,7 +64,7 @@ export default function HeadlightTaillight() {
             <div className="kicker">Collision damage</div>
             <h2>Hit something? That&rsquo;s a collision job.</h2>
             <p className="lede">If a headlight or taillight was cracked or broken in an accident, the light is usually only part of the story—there may be bumper, bracket, or alignment damage behind it. We handle that through <a href="/collision" style={{ color: "var(--acc)" }}>collision repair</a>, including working with your insurance claim, so the whole repair is done right, not just the visible part.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

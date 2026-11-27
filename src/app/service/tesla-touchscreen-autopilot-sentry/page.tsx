@@ -64,7 +64,7 @@ export default function TeslaTouchscreenAutopilotSentry() {
             <div className="kicker">Sentry Mode &amp; Dashcam</div>
             <h2>Start with the USB drive.</h2>
             <p className="lede">Sentry Mode and Dashcam record to a USB drive, and a worn-out, full, or wrongly formatted drive is the most common reason they stop recording. We sell the <a href="/shop" style={{ color: "var(--acc)" }}>128GB Tesla USB drive (from $29.99)</a> at the shop—ask for one when you book, or pick one up with your visit. If a good drive still doesn&rsquo;t record, the problem is in the car, and a diagnostic will find it.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div style={{ marginTop: 56 }}>

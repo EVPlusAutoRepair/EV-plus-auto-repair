@@ -63,7 +63,7 @@ export default function ServiceCenter() {
             <ul className="ticks" style={{ maxWidth: 560 }}>
               <li><b>Tesla specialists</b>—not a general shop</li>
               <li><b>Free inspections</b> &amp; estimates</li>
-              <li><b>6-12 months labor warranty</b></li>
+              <li><b>12 months labor warranty</b></li>
               <li><b>Photo updates</b> during every repair</li>
               <li><b>On-site Tesla rentals</b> if the job takes days</li>
             </ul>

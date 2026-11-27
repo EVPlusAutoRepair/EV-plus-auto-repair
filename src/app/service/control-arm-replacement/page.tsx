@@ -64,7 +64,7 @@ export default function ControlArmReplacement() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>We know the failure points by model.</h2>
             <p className="lede">Model 3 and Model Y front upper control arms are a known wear item, and we see them constantly. Torque specs, ride-height calibration, and the fact that EVs wear components differently than gas cars — this is routine work for us, not a learning curve. If your job takes more than a day, you&rsquo;ll be in an <b style={{ color: "var(--txt)" }}>on-site Tesla rental</b> (optional, based on availability), not a shuttle queue.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

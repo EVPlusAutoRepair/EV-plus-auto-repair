@@ -64,7 +64,7 @@ export default function WiperBladeReplacement() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Fit matters more than brand.</h2>
             <p className="lede">Blade length and attachment vary by model, and a wrong-size blade leaves unwiped bands right in your line of sight. We match the blades to your car and check the full sweep, not just the middle.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

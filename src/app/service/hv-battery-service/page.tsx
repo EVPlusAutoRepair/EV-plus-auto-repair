@@ -61,7 +61,7 @@ export default function HVBattery() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>This is where specialization matters most.</h2>
             <p className="lede">The pack is structural and the electronics are unforgiving. We&rsquo;ve built a reputation on this exact work—our battery content has reached millions of Tesla owners because almost nobody shows this work honestly. You&rsquo;ll get photo updates throughout, and if the job takes days, you&rsquo;re in an <b style={{ color: "var(--txt)" }}>on-site Tesla rental</b>.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

@@ -60,7 +60,7 @@ export default function TeslaCoolantLeak() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Don&rsquo;t just top it off.</h2>
             <p className="lede">On a gas car, a coolant leak risks the engine. On a Tesla, it risks the battery and drive unit—the most expensive parts of the car. Topping off without finding the leak just delays the problem while the risk stays. We find the source so the fix actually holds.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

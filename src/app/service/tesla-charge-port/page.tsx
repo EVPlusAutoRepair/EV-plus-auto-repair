@@ -60,7 +60,7 @@ export default function TeslaChargePort() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Don&rsquo;t force a stuck charge port door.</h2>
             <p className="lede">It&rsquo;s tempting to pry a stuck door open, but that&rsquo;s how a small actuator fix becomes a bent door and a bigger bill. The door, latch, and port work as a set—we check all three so the fix actually lasts.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

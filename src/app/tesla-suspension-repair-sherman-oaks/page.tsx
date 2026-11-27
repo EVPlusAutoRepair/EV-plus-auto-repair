@@ -33,7 +33,7 @@ const data: CityPageData = {
         "Complete control arm replacement — no bushing-only patches",
         "Front-end check included: tie rods, links, and wear items",
         "Most suspension service completed within 48 hours",
-        "6-12 months labor warranty",
+        "12 months labor warranty",
         "Tesla-only service center — this is what we do all day",
       ],
     },

@@ -33,7 +33,7 @@ const data: CityPageData = {
         "Replacement for Model 3, Y, S, and X 12V batteries",
         "Newer 16V lithium systems serviced too",
         "Most replacements done the same visit",
-        "6-12 months labor warranty",
+        "12 months labor warranty",
         "Family-owned Tesla specialists since 2016",
       ],
     },

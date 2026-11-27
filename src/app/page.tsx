@@ -18,7 +18,7 @@ export default function Home() {
             <a className="btn btn-light" href="/collision">I had an accident</a>
             <a className="btn btn-light" href="/shop">Tesla USB drives</a>
           </div>
-          <div className="trust"><a href="https://share.google/cy50CwTmNpArhnxVZ" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}><b>★ 5.0</b> on Google</a> &nbsp;·&nbsp; Free estimates &nbsp;·&nbsp; 6-12 months labor warranty</div>
+          <div className="trust"><a href="https://share.google/cy50CwTmNpArhnxVZ" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}><b>★ 5.0</b> on Google</a> &nbsp;·&nbsp; Free estimates &nbsp;·&nbsp; 12 months labor warranty</div>
         </div>
       </header>
 
@@ -64,7 +64,7 @@ export default function Home() {
             <div className="step"><div className="n">02</div><h4>Drop off</h4><p>Bring your Tesla to <a href="https://maps.google.com/?q=9755+Glenoaks+Blvd,+Sun+Valley,+CA+91352" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc)" }}>9755 Glenoaks Blvd, Sun Valley, CA 91352</a>.</p></div>
             <div className="step"><div className="n">03</div><h4>Rental car</h4><p>Ask about an on-site Tesla rental from EV+ Auto Rentals LLC—subject to availability.</p></div>
             <div className="step"><div className="n">04</div><h4>Repairs &amp; updates</h4><p>We fix it and keep you updated with photos along the way.</p></div>
-            <div className="step"><div className="n">05</div><h4>Pickup</h4><p>Back on the road, backed by our 6-12 months labor warranty.</p></div>
+            <div className="step"><div className="n">05</div><h4>Pickup</h4><p>Back on the road, backed by our 12 months labor warranty.</p></div>
           </div>
         </div>
       </section>
@@ -81,7 +81,7 @@ export default function Home() {
               <ul className="ticks">
                 <li><b>Tesla specialists</b>—not a general shop</li>
                 <li><b>Free estimates</b> &amp; inspections</li>
-                <li><b>6-12 months labor warranty</b></li>
+                <li><b>12 months labor warranty</b></li>
                 <li><b>On-site Tesla rentals</b> via EV+ Auto Rentals LLC (subject to availability)</li>
                 <li><b>We handle insurance claims</b> start to finish</li>
               </ul>

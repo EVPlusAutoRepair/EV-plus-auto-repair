@@ -64,7 +64,7 @@ export default function TeslaNoisesVibrations() {
             <div className="kicker">What we commonly find</div>
             <h2>General causes, confirmed on your car.</h2>
             <p className="lede">In general terms, noises and vibrations on a Tesla often trace back to worn suspension parts (when a control arm is worn, we replace the full control arm—never just the bushing), uneven tire wear or a damaged tire, brake wear, or a drivetrain issue. Which one it is on your car is something we confirm by inspection, not by guessing from a description.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div style={{ marginTop: 56 }}>

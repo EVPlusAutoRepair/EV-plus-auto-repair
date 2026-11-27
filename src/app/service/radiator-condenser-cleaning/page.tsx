@@ -64,7 +64,7 @@ export default function RadiatorCondenserCleaning() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>It&rsquo;s tied to battery thermal management.</h2>
             <p className="lede">The cooling system doesn&rsquo;t just cool the cabin; it&rsquo;s tied to battery thermal management. A choked radiator makes everything work harder — the AC, the battery cooling, all of it. This is a maintenance item most owners (and most general shops) never think about, which is exactly why we check it on every inspection.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

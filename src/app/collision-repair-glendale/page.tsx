@@ -28,7 +28,7 @@ const data: CityPageData = {
         "We handle the insurance claim start to finish",
         "Photo updates during the whole repair",
         "On-site Tesla rentals, subject to availability",
-        "6-12 months labor warranty",
+        "12 months labor warranty",
       ],
     },
     {

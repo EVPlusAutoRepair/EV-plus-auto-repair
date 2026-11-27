@@ -60,7 +60,7 @@ export default function TeslaFrunkTrunkLatch() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>Don&rsquo;t force a latch that won&rsquo;t catch.</h2>
             <p className="lede">Slamming a trunk that won&rsquo;t latch can bend the striker or damage the latch and turn a simple adjustment into a replacement. If it won&rsquo;t catch with a normal close, bring it in—we&rsquo;ll find out why before it gets worse.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

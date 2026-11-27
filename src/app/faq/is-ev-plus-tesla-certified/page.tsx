@@ -65,7 +65,7 @@ export default function IsEvPlusTeslaCertified() {
           <div style={{ marginTop: 56 }}>
             <div className="kicker">How we work</div>
             <h2>Independent, Tesla-only, and upfront about it.</h2>
-            <p className="lede">Our service work is Tesla-only. We use original equipment (OEM) parts—genuine Tesla parts ordered through Tesla&rsquo;s EPC (Electronic Parts Catalog)—we replace full control arms—never just the bushing—and every job is backed by our 6-12 months labor warranty. If we don&rsquo;t know something, we&rsquo;ll say so. If your car is fine, we&rsquo;ll tell you it&rsquo;s fine.</p>
+            <p className="lede">Our service work is Tesla-only. We use original equipment (OEM) parts—genuine Tesla parts ordered through Tesla&rsquo;s EPC (Electronic Parts Catalog)—we replace full control arms—never just the bushing—and every job is backed by our 12 months labor warranty. If we don&rsquo;t know something, we&rsquo;ll say so. If your car is fine, we&rsquo;ll tell you it&rsquo;s fine.</p>
           </div>
 
           <div style={{ marginTop: 56 }}>
@@ -78,7 +78,7 @@ export default function IsEvPlusTeslaCertified() {
             <div className="kicker">The honest part</div>
             <h2>What independence costs us—and what it gets you.</h2>
             <p className="lede">Being independent means no Tesla certification badge and no Tesla endorsement. What it doesn&rsquo;t mean is aftermarket parts—we&rsquo;re approved to order genuine Tesla parts through the EPC. What it gets you is a shop where you talk to the people doing the work, where the estimate is explained before anything starts, and where insurance claims are handled for you instead of handed to you.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">

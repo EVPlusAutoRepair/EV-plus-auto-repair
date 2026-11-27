@@ -61,7 +61,7 @@ export default function DriveUnitBushing() {
             <div className="kicker">The Tesla-specific part</div>
             <h2>EV torque is brutal on mounts.</h2>
             <p className="lede">Instant electric torque hits the mounts harder than a gas engine ever could, which is why this wear shows up on Teslas the way it does. We&rsquo;ve done enough of these to diagnose it fast—and you&rsquo;ll get photo updates throughout, just like every job here.</p>
-            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>6-12 months labor warranty</b>.</p>
+            <p className="lede" style={{ marginTop: 16 }}>Backed by our <b style={{ color: "var(--txt)" }}>12 months labor warranty</b>.</p>
           </div>
 
           <div className="faq">
