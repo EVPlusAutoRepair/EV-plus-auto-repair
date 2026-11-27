@@ -255,11 +255,13 @@
     </div>
     <div class="foot"><span class="live">● PLAYING</span> · EV+ Auto Repair · 9755 Glenoaks Blvd, Sun Valley, CA · info@evplusautorepair.com</div>
   </section>
+  <video id="keepalive" src="/logo-loop.mp4?v=1" muted loop autoplay playsinline style="position:absolute;left:0;bottom:0;width:32px;height:32px;opacity:0.01;pointer-events:none;"></video>
   <div class="dots" id="dots"></div>
 </div>
 <script>
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var idx = 0, timer = null, phaseTimer = null, bulletTimers = [];
+  var lastChangeAt = Date.now(), curSecs = 18, lastStallCheck = 0;
   var bar = document.getElementById('bar');
   var dots = document.getElementById('dots');
   var voAudio = null;
@@ -300,6 +302,7 @@
     s.classList.add('active');
     paintDots();
     var secs = parseInt(s.getAttribute('data-secs') || '18', 10);
+    curSecs = secs; lastChangeAt = Date.now();
     clearTimeout(timer);
     bar.style.transition = 'none'; bar.style.width = '0%';
     setTimeout(function(){ bar.style.transition = 'width ' + secs + 's linear'; bar.style.width = '100%'; }, 50);
@@ -312,7 +315,7 @@
     var wait = vid ? secs + 20 : secs;
     timer = setTimeout(function(){ show(idx + 1); }, wait * 1000);
     if (vid) {
-      vid.currentTime = 0; vid.volume = 0.6; vid.muted = !soundOn;
+      vid.currentTime = 0; vid.volume = 0.6; vid.muted = !soundOn; vid._retries = 0;
       var pr = vid.play();
       if (pr && pr.catch) pr.catch(function(){ vid.muted = true; var pr2 = vid.play(); if (pr2 && pr2.catch) pr2.catch(function(){}); });
       /* Safety net: if the video is still paused a moment later (the
@@ -325,17 +328,22 @@
           if (p3 && p3.catch) p3.catch(function(){});
         }
       }, 1500);
-      vid.addEventListener('ended', function(){
-        if (slides[idx] === s) { clearTimeout(timer); show(idx + 1); }
-      }, {once: true});
-      var retries = 0;
-      vid.addEventListener('error', function(){
-        if (retries < 2 && slides[idx] === s) { retries++;
-          setTimeout(function(){
-            if (slides[idx] === s) { vid.load(); vid.muted = true; var p2 = vid.play(); if (p2 && p2.catch) p2.catch(function(){}); }
-          }, 3000);
-        }
-      });
+      /* Attach 'ended'/'error' once per video element, not on every visit:
+         re-adding them each loop stacked up listeners, so one error could
+         fire a volley of load() calls that kept resetting the video. */
+      if (!vid._evAttached) {
+        vid._evAttached = true;
+        vid.addEventListener('ended', function(){
+          if (slides[idx] === s) { clearTimeout(timer); show(idx + 1); }
+        });
+        vid.addEventListener('error', function(){
+          if (vid._retries < 2 && slides[idx] === s) { vid._retries++;
+            setTimeout(function(){
+              if (slides[idx] === s) { vid.load(); vid.muted = true; var p2 = vid.play(); if (p2 && p2.catch) p2.catch(function(){}); }
+            }, 3000);
+          }
+        });
+      }
       phaseTimer = setTimeout(function(){
         s.classList.add('docked');
         var items = s.querySelectorAll('.why li');
@@ -400,11 +408,31 @@
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) requestWakeLock(); });
   requestWakeLock();
   setInterval(function(){ if (!document.hidden) requestWakeLock(); }, 60000);
+  /* Watchdog: the Fire TV browser can stall the deck (throttled timers,
+     a missed 'ended', a video that never starts) and nothing in the deck
+     recovers on its own — with no video playing the TV sleeps after ~20
+     min. Every 5s, check the deck actually moved: if the current slide
+     has been up longer than its length + 30s, force the next slide. If
+     the current video has sat paused (not ended) for over 10s, try
+     playing it again muted first. Also keeps the keep-alive clip playing. */
+  setInterval(function(){
+    if (document.hidden) return;
+    var now = Date.now();
+    var s = slides[idx];
+    var vid = s.querySelector('video');
+    if (vid && vid.paused && !vid.ended && vid.currentTime < (vid.duration || 0) - 0.5) {
+      if (now - lastStallCheck > 10000) { lastStallCheck = now; vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+    }
+    if (now - lastChangeAt > (curSecs + 30) * 1000) { show(idx + 1); }
+    var ka = document.getElementById('keepalive');
+    if (ka && ka.paused) { var pk = ka.play(); if (pk && pk.catch) pk.catch(function(){}); }
+  }, 5000);
+  /* A tap only turns the sound on — it must NEVER stop the deck: the old
+     pause-toggle here froze the deck whenever a tap landed on a text slide
+     (no video 'ended' to re-arm the timer). There is no pause control. */
   document.getElementById('deck').addEventListener('click', function(e){
     if (e.target === fsBtn) return;
     enableSound();
-    if (timer) { clearTimeout(timer); timer = null; }
-    else { show(idx + 1); }
   });
 </script>
 </body>
