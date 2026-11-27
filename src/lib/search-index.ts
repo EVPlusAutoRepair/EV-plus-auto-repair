@@ -2,9 +2,8 @@
 // here is symptom keywords ("creak" -> control arms), which no auto-generated
 // index can know. When a new page or blog post goes live, add one entry here
 // in the same step as publishing it. Blog entries below cover only posts that
-// are LIVE as of Nov 9, 2026 — dated future posts (ADAS Nov 12, coolant
-// Nov 17, Sentry Nov 19, half shaft Nov 24, inspection Nov 26, body-shop
-// scams Dec 1, totaled Dec 3) get an entry when they publish.
+// are LIVE as of Nov 26, 2026 — dated future posts (body-shop scams Dec 1,
+// totaled Dec 3) get an entry when they publish.
 
 export type SearchEntry = {
   title: string;
@@ -95,6 +94,10 @@ const BLOG: SearchEntry[] = [
   { title: "Why Tire Rotation Matters More on Your Tesla", url: "/blog/tesla-tire-rotation-why-evs-need-it", blurb: "EVs wear tires faster and unevenly. Tesla recommends rotation every 6,250 miles.", keywords: "blog tire rotation uneven wear" },
   { title: "Tesla Radiator & Condenser Cleaning", url: "/blog/tesla-radiator-condenser-cleaning", blurb: "Weak AC? Valley dust clogs the radiator and condenser. $150 cleaning.", keywords: "blog radiator condenser cleaning ac cooling" },
   { title: "Tesla ADAS Camera Calibration Explained", url: "/blog/tesla-adas-camera-calibration", blurb: "Tesla cameras need recalibration after body work or glass replacement. Here's what ADAS calibration involves — and what goes wrong when a shop skips it.", keywords: "blog adas calibration camera autopilot lane keeping emergency braking blind spot windshield glass body work b-pillar" },
+  { title: "Tesla Coolant Leak: Symptoms & Repair", url: "/blog/tesla-coolant-leak-supermanifold", blurb: "Low coolant warning, a sweet-smelling puddle, or a fan working too hard — the Supermanifold leak explained.", keywords: "blog coolant leak supermanifold low coolant puddle overheating warning" },
+  { title: "Tesla Sentry Mode & Dashcam USB Setup Guide", url: "/blog/tesla-sentry-mode-dashcam-usb-setup", blurb: "Sentry Mode and Dashcam record nothing without a USB drive in the glovebox. The five-minute setup.", keywords: "blog sentry mode dashcam usb setup not recording drive format" },
+  { title: "Tesla Clicking Noise When Turning? Half Shaft", url: "/blog/tesla-half-shaft-axle-clicking-noise", blurb: "Click, click, click when you turn — a worn half shaft (CV axle) is the usual cause.", keywords: "blog clicking noise turning half shaft axle cv joint clunk" },
+  { title: "Tesla Inspection vs Diagnostic: Which Do You Need?", url: "/blog/tesla-inspection-vs-diagnostic", blurb: "Free 1-hour inspection or paid 48-hour diagnostic? Which one your Tesla needs.", keywords: "blog inspection diagnostic free check error codes testing" },
 ];
 
 export const SEARCH_INDEX: SearchEntry[] = [...PAGES, ...BLOG];
