@@ -303,6 +303,8 @@
     paintDots();
     var secs = parseInt(s.getAttribute('data-secs') || '18', 10);
     curSecs = secs; lastChangeAt = Date.now();
+    if (idx === 0) { passStartAt = Date.now(); passCount++; reloadGuardPass = -1; armPassTimer(); }
+    setMediaPlaying();
     clearTimeout(timer);
     bar.style.transition = 'none'; bar.style.width = '0%';
     setTimeout(function(){ bar.style.transition = 'width ' + secs + 's linear'; bar.style.width = '100%'; }, 50);
@@ -333,6 +335,7 @@
          fire a volley of load() calls that kept resetting the video. */
       if (!vid._evAttached) {
         vid._evAttached = true;
+        vid.addEventListener('timeupdate', mediaBeat);
         vid.addEventListener('ended', function(){
           if (slides[idx] === s) { clearTimeout(timer); show(idx + 1); }
         });
@@ -364,6 +367,100 @@
       voAudio.play().catch(function(){});
     }
   }
+  /* ---- Wrap + wake hardening (Nov 28) ----
+     Why: the deck can stall on the final plain slide (no video, so
+     nothing event-driven advances it) if Silk throttles JS timers after
+     ~15 min without interaction; the 5s watchdog is timer-based too, so
+     it stalls with them. Video slides keep advancing because media
+     'ended' events are driven by the media pipeline, not JS timers.
+     Fix: drive the wrap + rescue checks off media 'timeupdate' events
+     (keep-alive clip + every deck video) as well as timers, and tell
+     the OS this is an active media session (MediaSession, like
+     YouTube/Netflix) so Vega counts it as playback, not idle. */
+  var PASS_SECS = slides.reduce(function(a, s){ return a + parseInt(s.getAttribute('data-secs') || '18', 10); }, 0);
+  var passStartAt = Date.now();
+  var passTimer = null;
+  var passCount = 0;
+  var reloadGuardPass = -1;
+  var lastMediaBeat = 0;
+  var lastNudgeAt = Date.now();
+  function armPassTimer() {
+    clearTimeout(passTimer);
+    passTimer = setTimeout(function(){ try { wrapToStart('pass-clock'); } catch (e) { window._wrapErr = String(e); } }, PASS_SECS * 1000);
+  }
+  function wrapToStart(why) {
+    window._wrapWhy = why;
+    show(0);
+  }
+  function setMediaPlaying() {
+    try {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: 'EV+ Auto Repair — Waiting Room', artist: 'EV+ Auto Repair', album: 'Waiting Room Loop' });
+        navigator.mediaSession.playbackState = 'playing';
+        window._ms = 'playing';
+      } else { window._ms = 'not supported'; }
+    } catch (e) { window._ms = 'error'; }
+  }
+  function initMediaSession() {
+    try {
+      if (!('mediaSession' in navigator)) { window._ms = 'not supported'; return; }
+      navigator.mediaSession.setActionHandler('play', function(){ setMediaPlaying(); });
+      navigator.mediaSession.setActionHandler('pause', function(){ setMediaPlaying(); });
+      navigator.mediaSession.setActionHandler('previoustrack', function(){ show(idx - 1); });
+      navigator.mediaSession.setActionHandler('nexttrack', function(){ show(idx + 1); });
+      setMediaPlaying();
+    } catch (e) { window._ms = 'error'; }
+  }
+  function nudgeKeepAlive() {
+    var ka = document.getElementById('keepalive');
+    if (!ka) return;
+    try {
+      ka.pause();
+      setTimeout(function(){ var p = ka.play(); if (p && p.catch) p.catch(function(){}); }, 200);
+      var t0 = performance.now();
+      (function rafResume(){
+        if (!ka.paused) return;
+        if (performance.now() - t0 > 1000) { var p2 = ka.play(); if (p2 && p2.catch) p2.catch(function(){}); return; }
+        requestAnimationFrame(rafResume);
+      })();
+    } catch (e) {}
+  }
+  function maybeNudge() {
+    var now = Date.now();
+    if (now - lastNudgeAt > 300000) { lastNudgeAt = now; nudgeKeepAlive(); }
+  }
+  /* Media-driven heartbeat: runs on 'timeupdate' from the keep-alive clip
+     (always playing) and from every deck video, so it keeps working when
+     JS timers are throttled. Throttled to once per second. */
+  function mediaBeat() {
+    var now = Date.now();
+    if (now - lastMediaBeat < 1000) return;
+    lastMediaBeat = now;
+    setMediaPlaying();
+    var s = slides[idx];
+    var vid = s.querySelector('video');
+    if (vid && vid.paused && !vid.ended && vid.currentTime < (vid.duration || 0) - 0.5) {
+      if (now - lastStallCheck > 10000) { lastStallCheck = now; vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+    }
+    if (now - lastChangeAt > (curSecs + 30) * 1000) { show(idx + 1); return; }
+    if (now - passStartAt > (PASS_SECS + 60) * 1000 && idx !== 0) {
+      if (reloadGuardPass !== passCount) { reloadGuardPass = passCount; location.reload(); }
+      return;
+    }
+    if (now - passStartAt > (PASS_SECS + 10) * 1000 && idx !== 0) { try { wrapToStart('media-pass-clock'); } catch (e) { window._wrapErr = String(e); } return; }
+    var ka = document.getElementById('keepalive');
+    if (ka && ka.paused) { var pk = ka.play(); if (pk && pk.catch) pk.catch(function(){}); }
+    maybeNudge();
+  }
+  setInterval(maybeNudge, 300000);
+  (function(){
+    var ka = document.getElementById('keepalive');
+    if (ka) {
+      ka.addEventListener('timeupdate', mediaBeat);
+      ka.addEventListener('playing', function(){ setMediaPlaying(); });
+    }
+  })();
+  initMediaSession();
   show(0);
   var fsBtn = document.getElementById('fsBtn');
   var statusEl = document.getElementById('status');
@@ -378,7 +475,7 @@
     } else {
       d = ' · S' + idx + ' info';
     }
-    statusEl.textContent = 'Fullscreen: ' + fs + ' · Wake Lock: ' + (window._wl || 'not tried yet') + d;
+    statusEl.textContent = 'Fullscreen: ' + fs + ' · Wake Lock: ' + (window._wl || 'not tried yet') + ' · MS: ' + (window._ms || '-') + d;
   }
   setInterval(updateStatus, 1000);
   fsBtn.addEventListener('click', function(){
@@ -424,6 +521,9 @@
       if (now - lastStallCheck > 10000) { lastStallCheck = now; vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
     }
     if (now - lastChangeAt > (curSecs + 30) * 1000) { show(idx + 1); }
+    if (now - passStartAt > (PASS_SECS + 60) * 1000 && idx !== 0) {
+      if (reloadGuardPass !== passCount) { reloadGuardPass = passCount; location.reload(); }
+    }
     var ka = document.getElementById('keepalive');
     if (ka && ka.paused) { var pk = ka.play(); if (pk && pk.catch) pk.catch(function(){}); }
   }, 5000);
