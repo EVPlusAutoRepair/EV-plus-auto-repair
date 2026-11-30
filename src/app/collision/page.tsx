@@ -3,6 +3,13 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import FaqSchema from "@/components/FaqSchema";
 import TrackedLink from "@/components/TrackedLink";
+import { PAUL_BEFORE } from "@/app/img/review-paul-before";
+import { PAUL_AFTER } from "@/app/img/review-paul-after";
+import { BRENDA_BEFORE } from "@/app/img/review-brenda-before";
+import { BRENDA_AFTER } from "@/app/img/review-brenda-after";
+import { TANNER_DAMAGE_1 } from "@/app/img/review-tanner-damage-1";
+import { TANNER_DAMAGE_2 } from "@/app/img/review-tanner-damage-2";
+import { TANNER_THUMBS_UP } from "@/app/img/review-tanner-thumbs-up";
 
 export const metadata: Metadata = {
   title: "Tesla Body Repair & Collision in Los Angeles | EV+ Auto Repair",
@@ -39,6 +46,93 @@ const faqs = [
   { q: "What if the other driver was at fault?", a: "We work with the other driver's insurance too. Bring the claim number and the other driver's information, and we handle the claim from there—same as if it were your own policy. If you'd rather go through your own insurance and let them sort it out with the other side, that works too." },
   { q: "Do I have to use the shop my insurance recommends?", a: "No. By law, the shop choice is yours. We work with all major insurers and handle the claim directly either way." },
   { q: "Can I get a rental while mine is being repaired?", a: "Yes—on-site Tesla rentals through EV+ Auto Rentals LLC, our sister company at the same address. Drop your car off, pick up the rental, same trip. Subject to availability, so ask at the estimate." },
+];
+
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=9755+Glenoaks+Blvd%2C+Sun+Valley%2C+CA+91352";
+
+type ReviewPhoto = { src: string; alt: string; label?: string };
+type Review = { name: string; loc: string; date: string; quote: string; source: string; href: string; photos: ReviewPhoto[] };
+
+// Reviews Tracey picked Nov 30, 2026 — 7 Yelp + 4 Google, all 5 stars.
+// Quotes are short excerpts of the customer's own words as posted; full text at the link.
+// Photos are the ones customers posted with their review (Paul 2, Brenda 2, Tanner 3).
+const reviews: Review[] = [
+  {
+    name: "Paul M.", loc: "Los Angeles, CA", date: "Nov 5, 2026",
+    quote: "I came across this Tesla repair service on Instagram. It is a small family operation but with friendly, attentive, helpful and professional members. The location may be a bit far but worth the drive especially because they can provide rental cars if needed.",
+    source: "Yelp", href: "https://www.yelp.com/biz/ev-auto-repair-san-fernando-valley-3?hrid=nKVjdlgI4P3W9vbBzUEHfA&utm_campaign=www_review_share_popup&utm_medium=copy_link&utm_source=(direct)",
+    photos: [
+      { src: PAUL_BEFORE, alt: "Grey Tesla Model S before repair — scuffed rear bumper and quarter panel", label: "Before" },
+      { src: PAUL_AFTER, alt: "Grey Tesla Model S after body repair and paint — clean repaired rear in front of the EV+ shop", label: "After" },
+    ],
+  },
+  {
+    name: "Brenda P.", loc: "Redondo Beach, CA", date: "Oct 29, 2026",
+    quote: "EV auto repair did a wonderful job in fixing my tesla door and at a reasonable price. My car looks new again, I highly recommend EV Auto repair.",
+    source: "Yelp", href: "https://www.yelp.com/biz/ev-auto-repair-san-fernando-valley-3?hrid=WwiQA3x0aAMCnqElXaiXcA&utm_campaign=www_review_share_popup&utm_medium=copy_link&utm_source=(direct)",
+    photos: [
+      { src: BRENDA_BEFORE, alt: "White Tesla Model Y before repair — large dent in the front passenger door", label: "Before" },
+      { src: BRENDA_AFTER, alt: "White Tesla Model Y after repair — smooth repaired passenger door", label: "After" },
+    ],
+  },
+  {
+    name: "Tanner D.", loc: "San Diego, CA", date: "Sep 30, 2026",
+    quote: "Well, the inevitable happened when my grandfather accidentally got his rear bumper scratched up on his brand new car. I messaged Tracy and her immediate response was to bring it in within a week.",
+    source: "Yelp", href: "https://www.yelp.com/biz/ev-auto-repair-san-fernando-valley-3?hrid=YQsYLJHcDU3FC4MLVjqAEQ&utm_campaign=www_review_share_popup&utm_medium=copy_link&utm_source=(direct)",
+    photos: [
+      { src: TANNER_DAMAGE_1, alt: "Close-up of the grey Tesla Model Y rear quarter panel with a long thin scratch" },
+      { src: TANNER_DAMAGE_2, alt: "Close-up of the grey Tesla Model Y rear bumper corner with black scuff marks" },
+      { src: TANNER_THUMBS_UP, alt: "Tanner giving two thumbs up beside the grey Model Y in front of the EV+ shop" },
+    ],
+  },
+  {
+    name: "Preni A.", loc: "Glendale, CA", date: "Aug 25, 2026",
+    quote: "Amazing service!!! EV+ Auto Repair shop is my first choice whenever my Tesla needs any repairs. I recently brought my car in for accident damage, and they did an incredible job, my Tesla looks brand new again!",
+    source: "Yelp", href: "https://www.yelp.com/biz/ev-auto-repair-san-fernando-valley-3?hrid=Blcp7BQJN7Se4paYQ0xmog&utm_campaign=www_review_share_popup&utm_medium=copy_link&utm_source=(direct)",
+    photos: [],
+  },
+  {
+    name: "fabiola Y.", loc: "Downtown, Los Angeles, CA", date: "Sep 15, 2026",
+    quote: "I took my car in for a minor repair front bumper left side and left side panel by the door and fixed it like brand new like the dealer thanks to them especially Tracey, I knew my car was in good hands.",
+    source: "Yelp", href: "https://www.yelp.com/biz/ev-auto-repair-san-fernando-valley-3?hrid=-tNZ_iMRa6tbJL5A_bPjgw&utm_campaign=www_review_share_popup&utm_medium=copy_link&utm_source=(direct)",
+    photos: [],
+  },
+  {
+    name: "Chesca N.", loc: "Glendale, Los Angeles, CA", date: "Mar 28, 2026",
+    quote: "So grateful that we found this place for our Tesla body repair. They did a perfect job and our car looks as good as new! I also very much appreciated that they gave me updates often about my car.",
+    source: "Yelp", href: "https://www.yelp.com/biz/ev-auto-repair-san-fernando-valley-3?hrid=_JVqOiq1DKDue7uRlbSO7g&utm_campaign=www_review_share_popup&utm_medium=copy_link&utm_source=(direct)",
+    photos: [],
+  },
+  {
+    name: "Bryan B.", loc: "Santa Clarita, CA", date: "May 7, 2026",
+    quote: "When I called, I spoke to Tracy and she was amazing and really professional. She made me feel comfortable to take my car in the same day. Not only that, a rental car was ready for us to take home.",
+    source: "Yelp", href: "https://www.yelp.com/biz/ev-auto-repair-san-fernando-valley-3?hrid=deqyXKQtIi0iB6spu7NNSQ&utm_campaign=www_review_share_popup&utm_medium=copy_link&utm_source=(direct)",
+    photos: [],
+  },
+  {
+    name: "Oliva Success", loc: "", date: "October 2026",
+    quote: "Tracey & Chris were very welcoming! I brought in my 22 Y and they took care of her like family! I feel like I have a new tesla!",
+    source: "Google", href: MAPS_URL,
+    photos: [],
+  },
+  {
+    name: "Elena Kuznetsova", loc: "", date: "June 2026",
+    quote: "I am very pleased with the work done by this body shop. The repairs were completed with great quality and in a timely manner.",
+    source: "Google", href: MAPS_URL,
+    photos: [],
+  },
+  {
+    name: "Vinayak Sharma", loc: "", date: "April 2026",
+    quote: "Tracey was exceptional from start to finish—she made scheduling the appointment effortless and kept me informed throughout the entire process, providing accurate updates on the progress of the work.",
+    source: "Google", href: MAPS_URL,
+    photos: [],
+  },
+  {
+    name: "Vahid Rezaei", loc: "", date: "May 13, 2025",
+    quote: "I recently brought my Tesla in for repairs after an accident, and I'm extremely satisfied with the experience. Hovik and his team handled everything with care and professionalism.",
+    source: "Google", href: MAPS_URL,
+    photos: [],
+  },
 ];
 
 export default function CollisionCenter() {
@@ -119,6 +213,34 @@ export default function CollisionCenter() {
             <div className="kicker">Rental while yours is in the shop</div>
             <h2>Drop yours off. Drive a Tesla out.</h2>
             <p className="lede">While your Tesla is with us, you can drive an on-site Tesla rental through our sister company, EV+ Auto Rentals LLC—a separate rental company at the same address. Drop your car off, pick up the rental, same trip. Subject to availability—ask at the estimate.</p>
+          </div>
+
+          <div style={{ marginTop: 72 }}>
+            <div className="kicker">Reviews</div>
+            <h2>What customers say.</h2>
+            <p className="lede">Five-star reviews from Tesla owners after a collision repair—photos included where customers posted them with their review.</p>
+            <div className="quotes" style={{ marginTop: 40 }}>
+              {reviews.map((r) => (
+                <div className="q" key={r.name}>
+                  <div style={{ color: "var(--acc)", letterSpacing: 2, marginBottom: 12 }}>★★★★★</div>
+                  &ldquo;{r.quote}&rdquo;
+                  {r.photos.length > 0 && (
+                    <div style={{ display: "grid", gridTemplateColumns: `repeat(${r.photos.length}, 1fr)`, gap: 8, marginTop: 18 }}>
+                      {r.photos.map((p) => (
+                        <figure key={p.src.slice(0, 40)} style={{ margin: 0 }}>
+                          <img src={p.src} alt={p.alt} style={{ width: "100%", height: 140, objectFit: "cover", borderRadius: 10, display: "block" }} />
+                          {p.label && <figcaption style={{ fontSize: 12, color: "var(--dim)", marginTop: 6, textAlign: "center" }}>{p.label}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                  <div className="who">— {r.name}{r.loc ? ` · ${r.loc}` : ""} · {r.date}</div>
+                  <div style={{ marginTop: 10, fontSize: 13 }}>
+                    <a href={r.href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc)" }}>Read the full review on {r.source} →</a>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div style={{ marginTop: 72 }}>
