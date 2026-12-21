@@ -144,7 +144,7 @@ const privacyNote = (
 function useBookingDraft(lane: "service" | "accident") {
   const formRef = useRef<HTMLFormElement | null>(null);
   const sentOkRef = useRef(false);
-  const notifiedRef = useRef(false);
+  const lastPartialRef = useRef("");
   const startedRef = useRef(false);
   const key = `ev-book-draft-${lane}`;
 
@@ -168,14 +168,26 @@ function useBookingDraft(lane: "service" | "accident") {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Partial capture: beacon on leave (visibility hidden / pagehide /
+  // unmount) once a phone number exists — that includes step-1-only
+  // abandonment. Dedupe by content signature, not once-ever, so leaving
+  // at step 2 still sends the fuller details even if an earlier
+  // visibility-hidden fired at step 1. Deliberately NOT fired on
+  // Continue: that would email a "didn't finish" alert for every
+  // completer too. Server rate-limits to 2 alerts/IP/30min.
   const notifyPartial = useCallback(() => {
     const form = formRef.current;
-    if (!form || sentOkRef.current || notifiedRef.current) return;
+    if (!form || sentOkRef.current) return;
     const data = new FormData(form);
     data.set("lane", lane);
     const phone = String(data.get("phone") || "").replace(/\D/g, "");
     if (phone.length < 7) return;
-    notifiedRef.current = true;
+    const sig = [...data.entries()]
+      .filter(([, v]) => typeof v === "string")
+      .map(([k, v]) => `${k}=${v}`)
+      .join("&");
+    if (sig === lastPartialRef.current) return;
+    lastPartialRef.current = sig;
     try {
       navigator.sendBeacon("/api/book/partial", data);
     } catch {}
@@ -251,16 +263,67 @@ function trackBookingStep(lane: "service" | "accident", step: number) {
   } catch {}
 }
 
-// Step-1 gate shared by both forms: only the name + phone inputs are
-// validated (native bubbles, one element at a time — the step-2 fields are
-// still empty at this point, so a whole-form reportValidity would fail on
-// hidden fields). Returns true when it's safe to advance.
-function step1Valid(form: HTMLFormElement): boolean {
-  const nameEl = form.elements.namedItem("name") as HTMLInputElement | null;
-  const phoneEl = form.elements.namedItem("phone") as HTMLInputElement | null;
-  if (nameEl && !nameEl.reportValidity()) return false;
-  if (phoneEl && !phoneEl.reportValidity()) return false;
-  return true;
+// Inline validation (Dec 21, 2026 Clarity review): native browser bubbles
+// were the only error signal, and on mobile they are easy to miss — one
+// visitor hit Send twice with no Tesla model chosen and left. Both forms
+// now name every missing field in a persistent summary and scroll to the
+// first one. Forms carry noValidate so the bubbles never compete with it.
+type FieldSpec = { name: string; label: string; ok?: (v: string) => boolean };
+
+function missingFields(form: HTMLFormElement, specs: FieldSpec[]): { label: string; el: HTMLElement | null }[] {
+  const data = new FormData(form);
+  const out: { label: string; el: HTMLElement | null }[] = [];
+  for (const spec of specs) {
+    const v = String(data.get(spec.name) || "").trim();
+    const valid = spec.ok ? spec.ok(v) : v.length > 0;
+    if (!valid) {
+      const named = form.elements.namedItem(spec.name);
+      const el =
+        named instanceof RadioNodeList
+          ? (named[0] as HTMLElement | undefined) ?? null
+          : (named as HTMLElement | null);
+      out.push({ label: spec.label, el });
+    }
+  }
+  return out;
+}
+
+function showMissing(missing: { label: string; el: HTMLElement | null }[]) {
+  const first = missing[0]?.el;
+  if (!first) return;
+  first.scrollIntoView({ behavior: "smooth", block: "center" });
+  window.setTimeout(() => first.focus({ preventScroll: true }), 350);
+}
+
+const STEP1_FIELDS: FieldSpec[] = [
+  { name: "name", label: "your full name" },
+  { name: "phone", label: "a full phone number", ok: (v) => v.replace(/\D/g, "").length >= 7 },
+];
+
+function MissingNote({ missing }: { missing: string[] }) {
+  if (!missing.length) return null;
+  return (
+    <p className="form-note" role="alert" style={{ color: "#ff9d9d", fontSize: 15, marginTop: 16 }}>
+      Almost there — still need: <b>{missing.join(", ")}</b>.
+    </p>
+  );
+}
+
+// Tesla model as tap-friendly chips instead of a native select — the
+// select was the observed step-2 failure point in Clarity recordings.
+function ModelPicker() {
+  return (
+    <div>
+      <label>Tesla model *</label>
+      <div className="model-chips">
+        {MODELS.map((m) => (
+          <label key={m} className="model-chip">
+            <input type="radio" name="model" value={m} required /> {m}
+          </label>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function ServiceForm({ defaultService }: { defaultService?: string | null }) {
@@ -269,6 +332,7 @@ function ServiceForm({ defaultService }: { defaultService?: string | null }) {
   const [error, setError] = useState("");
   const [sentService, setSentService] = useState<string | null>(null);
   const [step, setStep] = useState(1);
+  const [missing, setMissing] = useState<string[]>([]);
   const [svc, setSvc] = useState<string | null>(defaultService ?? null);
 
   // A restored draft may have already set the service select — pick that up
@@ -282,7 +346,14 @@ function ServiceForm({ defaultService }: { defaultService?: string | null }) {
 
   const goStep2 = () => {
     const form = draft.formRef.current;
-    if (!form || !step1Valid(form)) return;
+    if (!form) return;
+    const miss = missingFields(form, STEP1_FIELDS);
+    if (miss.length) {
+      setMissing(miss.map((m) => m.label));
+      showMissing(miss);
+      return;
+    }
+    setMissing([]);
     draft.markStarted();
     trackBookingStep("service", 2);
     setStep(2);
@@ -290,6 +361,17 @@ function ServiceForm({ defaultService }: { defaultService?: string | null }) {
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const miss = missingFields(e.currentTarget, [
+      { name: "model", label: "your Tesla model" },
+      { name: "year", label: "the year", ok: (v) => /^\d{4}$/.test(v) },
+      { name: "service", label: "what you need" },
+    ]);
+    if (miss.length) {
+      setMissing(miss.map((m) => m.label));
+      showMissing(miss);
+      return;
+    }
+    setMissing([]);
     setStatus("sending");
     setError("");
     const svc = new FormData(e.currentTarget).get("service");
@@ -306,7 +388,7 @@ function ServiceForm({ defaultService }: { defaultService?: string | null }) {
 
   if (status === "sent") return <SentCard service={sentService} />;
   return (
-    <form className="form-card" onSubmit={submit} ref={draft.formRef} onInput={draft.onInput}>
+    <form className="form-card" noValidate onSubmit={submit} ref={draft.formRef} onInput={(e) => { draft.onInput(); if (missing.length) setMissing([]); void e; }}>
       <h3 style={{ fontSize: 24, marginBottom: 6 }}>Book service</h3>
       <p className="form-note" style={{ marginTop: 0 }}>Fill this out — we confirm every request by phone or text.</p>
       {honeypot}
@@ -316,19 +398,17 @@ function ServiceForm({ defaultService }: { defaultService?: string | null }) {
           <div><label>Full name *</label><input name="name" required placeholder="Jane Doe" autoComplete="name" /></div>
           <div><label>Phone *</label><input name="phone" required type="tel" pattern="[0-9()+. -]{7,}" title="Please enter a full phone number" placeholder="(818) 555-0123" autoComplete="tel" /></div>
         </div>
-        <button className="btn" type="button" onClick={goStep2} style={{ marginTop: 24, width: "100%" }}>Continue →</button>
+        <div className="sticky-action">
+          <MissingNote missing={missing} />
+          <button className="btn" type="button" onClick={goStep2} style={{ width: "100%" }}>Continue →</button>
+        </div>
       </div>
       <div style={step === 2 ? undefined : { display: "none" }}>
+        <ModelPicker />
         <div className="form-row">
-          <div><label>Tesla model *</label>
-            <select name="model" required defaultValue="">
-              <option value="">Select…</option>
-              {MODELS.map((m) => (<option key={m}>{m}</option>))}
-            </select>
-          </div>
           <div><label>Year *</label><input name="year" required inputMode="numeric" placeholder="2022" /></div>
+          <div><label>VIN (optional)</label><input name="vin" placeholder="5YJ…" /></div>
         </div>
-        <label>VIN (optional)</label><input name="vin" placeholder="5YJ…" />
         <label>What do you need? *</label>
         <select name="service" required defaultValue={defaultService || ""} onChange={(e) => setSvc(e.target.value)}>
           <option value="">Select…</option>
@@ -338,22 +418,21 @@ function ServiceForm({ defaultService }: { defaultService?: string | null }) {
           <p className="form-note">This is a FREE one-hour inspection. If your issue isn&rsquo;t something we can diagnose in one hour, we&rsquo;ll call you.</p>
         )}
         <div className="form-row">
-          <div><label>Preferred date</label><DatePicker name="date" /></div>
-          <div><label>Need a Tesla rental?</label>
+          <div><label>Preferred date (optional)</label><DatePicker name="date" /></div>
+          <div><label>Need a Tesla rental? (optional)</label>
             <select name="rental"><option>Not sure yet</option><option>Yes</option><option>No</option></select>
           </div>
         </div>
-        <label>Details</label><textarea name="details" placeholder="Describe the issue, noises, warning messages…" />
+        <label>Details (optional)</label><textarea name="details" placeholder="Describe the issue, noises, warning messages…" />
         <button className="btn" type="button" onClick={() => setStep(1)} style={{ marginTop: 24, width: "100%", background: "none", border: "1px solid var(--line)", color: "var(--txt)" }}>← Back</button>
-        <button className="btn" type="submit" disabled={status === "sending"} style={{ marginTop: 12, width: "100%" }}>
-          {status === "sending" ? "Sending…" : "Send service request"}
-        </button>
+        <div className="sticky-action">
+          <MissingNote missing={missing} />
+          <button className="btn" type="submit" disabled={status === "sending"} style={{ width: "100%" }}>
+            {status === "sending" ? "Sending…" : "Send service request"}
+          </button>
+        </div>
         {status === "error" && <ErrorNote error={error} />}
       </div>
-      <p className="form-note" style={{ textAlign: "center", marginTop: 16 }}>
-        If you&rsquo;re ready to book service and not an inspection, text us at{" "}
-        <a href="sms:+18182817757" style={{ color: "var(--acc)" }}>(818) 281-7757</a>!
-      </p>
       {privacyNote}
     </form>
   );
@@ -364,10 +443,18 @@ function AccidentForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [step, setStep] = useState(1);
+  const [missing, setMissing] = useState<string[]>([]);
 
   const goStep2 = () => {
     const form = draft.formRef.current;
-    if (!form || !step1Valid(form)) return;
+    if (!form) return;
+    const miss = missingFields(form, STEP1_FIELDS);
+    if (miss.length) {
+      setMissing(miss.map((m) => m.label));
+      showMissing(miss);
+      return;
+    }
+    setMissing([]);
     draft.markStarted();
     trackBookingStep("accident", 2);
     setStep(2);
@@ -375,6 +462,18 @@ function AccidentForm() {
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const miss = missingFields(e.currentTarget, [
+      { name: "model", label: "your Tesla model" },
+      { name: "year", label: "the year", ok: (v) => /^\d{4}$/.test(v) },
+      { name: "vin", label: "the VIN" },
+      { name: "damage", label: "a damage description" },
+    ]);
+    if (miss.length) {
+      setMissing(miss.map((m) => m.label));
+      showMissing(miss);
+      return;
+    }
+    setMissing([]);
     setStatus("sending");
     setError("");
     const r = await postForm(e.currentTarget, "accident");
@@ -390,7 +489,7 @@ function AccidentForm() {
 
   if (status === "sent") return <SentCard accident />;
   return (
-    <form className="form-card" onSubmit={submit} ref={draft.formRef} onInput={draft.onInput}>
+    <form className="form-card" noValidate onSubmit={submit} ref={draft.formRef} onInput={(e) => { draft.onInput(); if (missing.length) setMissing([]); void e; }}>
       <h3 style={{ fontSize: 24, marginBottom: 6 }}>Accident intake</h3>
       <p className="form-note" style={{ marginTop: 0 }}>No self-booking for collision — send this and Tracey calls you back. The more detail, the faster your estimate.</p>
       {honeypot}
@@ -400,37 +499,38 @@ function AccidentForm() {
           <div><label>Full name *</label><input name="name" required placeholder="Jane Doe" autoComplete="name" /></div>
           <div><label>Phone *</label><input name="phone" required type="tel" pattern="[0-9()+. -]{7,}" title="Please enter a full phone number" placeholder="(818) 555-0123" autoComplete="tel" /></div>
         </div>
-        <button className="btn" type="button" onClick={goStep2} style={{ marginTop: 24, width: "100%" }}>Continue →</button>
+        <div className="sticky-action">
+          <MissingNote missing={missing} />
+          <button className="btn" type="button" onClick={goStep2} style={{ width: "100%" }}>Continue →</button>
+        </div>
       </div>
       <div style={step === 2 ? undefined : { display: "none" }}>
         <h4 style={{ fontSize: 16, margin: "4px 0 10px" }}>Your Tesla</h4>
+        <ModelPicker />
         <div className="form-row">
-          <div><label>Tesla model *</label>
-            <select name="model" required defaultValue="">
-              <option value="">Select…</option>
-              {MODELS.map((m) => (<option key={m}>{m}</option>))}
-            </select>
-          </div>
           <div><label>Year *</label><input name="year" required inputMode="numeric" placeholder="2022" /></div>
+          <div><label>VIN *</label><input name="vin" required placeholder="5YJ…" /></div>
         </div>
-        <label>VIN *</label><input name="vin" required placeholder="5YJ…" />
         <h4 style={{ fontSize: 16, margin: "20px 0 10px" }}>Insurance</h4>
         <div className="form-row">
-          <div><label>Insurance company</label><input name="insurance" placeholder="e.g. GEICO" /></div>
-          <div><label>Claim number</label><input name="claim" placeholder="If you have one" /></div>
+          <div><label>Insurance company (optional)</label><input name="insurance" placeholder="e.g. GEICO" /></div>
+          <div><label>Claim number (optional)</label><input name="claim" placeholder="If you have one" /></div>
         </div>
-        <label>Insurance contact / adjuster</label><input name="adjuster" placeholder="Name + phone, if assigned" />
+        <label>Insurance contact / adjuster (optional)</label><input name="adjuster" placeholder="Name + phone, if assigned" />
         <h4 style={{ fontSize: 16, margin: "20px 0 10px" }}>The damage</h4>
         <label>Damage description *</label><textarea name="damage" required placeholder="What happened, which panels are damaged, is the car drivable?" />
-        <label>Photos of the damage</label>
+        <label>Photos of the damage (optional)</label>
         <input type="file" name="photos" accept="image/*" multiple />
         <p className="form-note">Up to 6 photos. Tip: four-corner photos (front, rear, both sides) plus close-ups of the damage get you the fastest estimate. Or text photos to <a href="tel:+18182817757" style={{ color: "var(--acc)" }}>(818) 281-7757</a> after sending.</p>
-        <label>Need a Tesla rental while we repair?</label>
+        <label>Need a Tesla rental while we repair? (optional)</label>
         <select name="rental"><option>Yes</option><option>Not sure yet</option><option>No</option></select>
         <button className="btn" type="button" onClick={() => setStep(1)} style={{ marginTop: 24, width: "100%", background: "none", border: "1px solid var(--line)", color: "var(--txt)" }}>← Back</button>
-        <button className="btn" type="submit" disabled={status === "sending"} style={{ marginTop: 12, width: "100%" }}>
-          {status === "sending" ? "Sending…" : "Send accident intake"}
-        </button>
+        <div className="sticky-action">
+          <MissingNote missing={missing} />
+          <button className="btn" type="submit" disabled={status === "sending"} style={{ width: "100%" }}>
+            {status === "sending" ? "Sending…" : "Send accident intake"}
+          </button>
+        </div>
         {status === "error" && <ErrorNote error={error} />}
       </div>
       {privacyNote}
@@ -475,7 +575,7 @@ export default function BookFlow() {
           </div>
         </div>
         <p className="form-note" style={{ textAlign: "center", marginTop: 16 }}>
-          Takes under a minute — we confirm every request by phone or text.
+          Two quick steps — name and phone first, then your Tesla. We confirm every request by phone or text.
         </p>
         </>
       )}

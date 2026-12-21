@@ -45,14 +45,14 @@ export default function Book() {
   return (
     <>
       <SiteNav />
-      <div className="page-hero compact">
+      <div className="page-hero compact book-hero">
         <div className="wrap">
           <div className="kicker">Book</div>
           <h1>Two lanes. Pick yours.</h1>
           <p className="lede">Service requests get confirmed fast. Accident intakes go straight to Tracey—no self-booking for collision, because every accident deserves a human look first.</p>
         </div>
       </div>
-      <section style={{ paddingTop: 32 }}>
+      <section className="book-section">
         <div className="wrap">
           <Suspense>
             <BookFlow />
