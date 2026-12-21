@@ -14,8 +14,8 @@ export default function Home() {
           <h1><a href="/service" style={{ color: "inherit", textDecoration: "none" }}>Your Tesla, serviced and repaired by people who specialize in Teslas.</a></h1>
           <p className="sub">EV+ Auto Repair is a family-owned independent Tesla service and collision repair shop in Los Angeles—maintenance, repairs, and accident recovery, all under one roof.</p>
           <div className="hero-ctas">
-            <a className="btn" href="/service">I need service</a>
-            <a className="btn btn-light" href="/collision">I had an accident</a>
+            <a className="btn" href="/book?lane=service">I need service</a>
+            <a className="btn btn-light" href="/book?lane=accident">I had an accident</a>
             <a className="btn btn-light" href="/shop">Tesla USB drives</a>
           </div>
           <div className="trust"><a href="https://share.google/cy50CwTmNpArhnxVZ" target="_blank" rel="noopener noreferrer" style={{ color: "inherit" }}><b>★ 5.0</b> on Google</a> &nbsp;·&nbsp; Free estimates &nbsp;·&nbsp; 12 months labor warranty</div>
@@ -117,7 +117,11 @@ export default function Home() {
           <h2>Serving the San Fernando Valley &amp; beyond.</h2>
           <div className="pills">
             {["Sun Valley", "Santa Clarita", "Burbank", "Glendale", "North Hollywood", "Van Nuys", "Pasadena", "Sunland", "Tujunga", "Northridge", "La Crescenta", "Pacoima", "Simi Valley", "Sherman Oaks", "Los Angeles", "Orange County", "Ventura"].map((c) => (
-              <span className="pill" key={c}>{c}</span>
+              c === "Santa Clarita" ? (
+                <a className="pill" key={c} href="/collision-repair-santa-clarita">{c}</a>
+              ) : (
+                <span className="pill" key={c}>{c}</span>
+              )
             ))}
           </div>
           <div style={{ marginTop: 44 }}>
@@ -129,6 +133,8 @@ export default function Home() {
               <a href="/collision-repair-glendale" style={{ color: "var(--acc)" }}>Collision Repair in Glendale</a>
               {" · "}
               <a href="/collision-repair-north-hollywood" style={{ color: "var(--acc)" }}>Collision Repair in North Hollywood</a>
+              {" · "}
+              <a href="/collision-repair-santa-clarita" style={{ color: "var(--acc)" }}>Collision Repair in Santa Clarita</a>
               {" · "}
               <a href="/tesla-suspension-repair-los-angeles" style={{ color: "var(--acc)" }}>Tesla Suspension Repair in Los Angeles</a>
             </p>
