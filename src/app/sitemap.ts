@@ -49,6 +49,9 @@ const collisionSlugs = [
   "gas-vehicle-collision",
   // Search-gap page (Nov 9, 2026)
   "after-an-accident",
+  "supplements",
+  "total-loss",
+  "deductible",
 ];
 const faqSlugs = [
   // Search-gap pages (Nov 9, 2026)
@@ -77,6 +80,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${URL}/rentals`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${URL}/book`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${URL}/terms`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${URL}/terms/warranty`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${URL}/terms/payment-options`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${URL}/terms/parts-sourcing`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${URL}/tesla/model-3`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${URL}/tesla/model-y`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${URL}/tesla-repair-san-fernando-valley`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
   ];

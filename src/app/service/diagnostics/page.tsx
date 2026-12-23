@@ -18,7 +18,7 @@ const faqs = [
   },
   {
     q: "What is the 48-hour diagnostic appointment?",
-    a: "For air conditioning, software and Toolbox work, and complex problems: a Diagnostic & Error Code Testing appointment. It has a separate fee—ask for pricing when you book—and we may need to keep your Tesla for up to 48 hours depending on the concern.",
+    a: "For air conditioning, software and Toolbox work, and complex problems: a Diagnostic & Error Code Testing appointment. The fee is $180, and we may need to keep your Tesla for up to 48 hours depending on the concern.",
   },
   {
     q: "My Tesla shows a specific error message—can you read it?",
@@ -57,7 +57,7 @@ export default function Diagnostics() {
           <div style={{ marginTop: 56 }}>
             <div className="kicker">How we fix it</div>
             <h2>Two ways in: a free inspection, or a diagnostic appointment.</h2>
-            <p className="lede">Smaller things—suspension, 12V battery, radiator, collision—start with a free 1-hour inspection. We look at the car, find the cause, and quote the fix. For air conditioning, software and Toolbox work, and complex problems, there&rsquo;s a Diagnostic &amp; Error Code Testing appointment instead: a separate fee (ask for pricing when you book), and we may need the car for up to 48 hours. Either way, you approve the work before we touch anything beyond the inspection or diagnostic.</p>
+            <p className="lede">Smaller things—suspension, 12V battery, radiator, collision—start with a free 1-hour inspection. We look at the car, find the cause, and quote the fix. For air conditioning, software and Toolbox work, and complex problems, there&rsquo;s a Diagnostic &amp; Error Code Testing appointment instead: a $180 fee, and we may need the car for up to 48 hours. Either way, you approve the work before we touch anything beyond the inspection or diagnostic.</p>
           </div>
 
           <div style={{ marginTop: 56 }}>

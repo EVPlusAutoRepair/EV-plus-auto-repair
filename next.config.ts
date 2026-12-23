@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
       // Google impressions (62) and landing on a 404 — send it to /service.
       { source: "/services", destination: "/service", permanent: true },
       { source: "/checkout", destination: "/shop", permanent: true },
+      { source: "/warranty", destination: "/terms/warranty", permanent: true },
+      { source: "/payment-options", destination: "/terms/payment-options", permanent: true },
+      { source: "/collision/genuine-tesla-parts", destination: "/terms/parts-sourcing", permanent: true },
       // Nov 2, 2026: Sherman Oaks suspension page replaced by the broader
       // Los Angeles suspension page — client-geography data showed zero
       // suspension jobs from Sherman Oaks; suspension work comes from

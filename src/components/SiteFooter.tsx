@@ -26,6 +26,10 @@ export default function SiteFooter() {
             <a href="tel:+18182817757">Call/Text</a>
             <a href="mailto:info@evplusautorepair.com">Email Us</a>
             <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms</a>
+            <a href="/terms/warranty">Warranty</a>
+            <a href="/terms/payment-options">Payment Options</a>
+            <a href="/terms/parts-sourcing">Parts Sourcing</a>
           </div>
         </div>
         <div className="fine">
@@ -33,7 +37,7 @@ export default function SiteFooter() {
           <span>Rentals: EV+ Auto Rentals LLC</span>
         </div>
         <p style={{ fontSize: 12, marginTop: 16, color: "var(--dim)" }}>
-          EV+ Auto Repair is an independent shop. We are not affiliated with, approved by, endorsed by, or sponsored by Tesla, Inc.
+          EV+ Auto Repair is independent and certified through BAR, the California Department of Consumer Affairs, Bureau of Automotive Repair, and not Tesla-certified. We are not affiliated with, approved by, endorsed by, or sponsored by Tesla, Inc.
         </p>
       </div>
     </footer>
